@@ -5,7 +5,7 @@
 > 📢 `pycapacity` **v3.0** is out! - [see full changelog](https://auctus-team.github.io/pycapacity/changelog.html)
 > - **Polytope operations**: `P1 + P2`, `P1 & P2`, `A @ P`, `P + x`, `a * P`, `P.contains(x)`, `P.volume()`, `P.reduce()` - [see below](#working-with-polytopes)
 > - **Exact conversions** between the vertex and half-space representations: one inequality per facet, only the extreme points as vertices, flat (lower dimensional) polytopes supported
-> - **Optional compiled backend** `pycapacity-cpp`: the same functions 6 to 47 times faster - [see below](#optional-compiled-backend-c)
+> - **Optional C++ acceleration** `pycapacity-cpp`: the same functions 6 to 50 times faster - [see below](#optional-c-acceleration)
 > - Bug fixes in the HPSM (rank deficient Jacobians) and the ICHM (missed facets in some symmetric problems)
 
 ## About 
@@ -101,7 +101,7 @@ There are three methods implemented in this package to resolve all the polytope 
 - Iterative convex hull method (ICHM)
 - Vertex enumeration algorithm (VEPOLI2)
 
-All of the methods are implemented in the module `pycapacity.algorithms` and can be used as standalone functions.  See in [docs for more info](https://auctus-team.github.io/pycapacity/pycapacity.algorithms.html#). All three are also available in C++ in the [optional compiled backend](#optional-compiled-backend-c).
+All of the methods are implemented in the module `pycapacity.algorithms` and can be used as standalone functions.  See in [docs for more info](https://auctus-team.github.io/pycapacity/pycapacity.algorithms.html#). All three are also implemented in C++, see [optional C++ acceleration](#optional-c-acceleration).
 
 ### Hyper-plane shifting method (HPSM)
 
@@ -199,16 +199,15 @@ Other way to install the code is by installing it directly from the git repo:
 pip install git+https://github.com/auctus-team/pycapacity.git
 ```
 
-### Optional compiled backend (C++)
+### Optional C++ acceleration
 
-The package `pycapacity-cpp` (in the [`cpp`](cpp) folder) implements the HPSM, VEPOLI2 and ICHM in C++. When it is installed, `pycapacity` uses it automatically, with the same functions, inputs and outputs, and whole `robot.*` / `human.*` calls become 6 to 47 times faster (for example, the force polytope of a 50-muscle arm model in about 1 ms instead of about 40 ms). From the repository folder, with conda:
+The package `pycapacity-cpp` (in the [`cpp`](cpp) folder) implements the HPSM, VEPOLI2 and ICHM in C++. When it is installed, `pycapacity` uses it automatically, with the same functions, inputs and outputs, and whole `robot.*` / `human.*` calls become 6 to 50 times faster (for example, the force polytope of a 50-muscle arm model in about 1 ms instead of about 30 ms). Pre-built wheels are available for Linux, macOS and Windows:
 
 ```bash
-conda env create -f cpp/environment.yml   # pycapacity + compiled backend
-# or, in an existing conda environment
-conda install -c conda-forge cxx-compiler cmake ninja eigen qhull highs pybind11 scikit-build-core
-pip install ./cpp
+pip install pycapacity[fast]
 ```
+
+To build it from source (C++17 compiler and CMake), use `pip install ./cpp` from the repository folder, or `conda env create -f cpp/environment.yml` to get everything from conda-forge.
 
 Switch between the implementations at any time:
 
@@ -218,7 +217,7 @@ algos.get_backend()          # 'cpp' or 'python'
 algos.set_backend("python")  # or "cpp", "auto" (default: cpp if installed)
 ```
 
-or with the environment variable `PYCAPACITY_BACKEND=python`. It also provides a general polytope projection `pycapacity_cpp.project_polytope`, with the same arguments as `pypoman.project_polytope`. See the [backend docs](https://auctus-team.github.io/pycapacity/backend.html) for details and timings.
+or with the environment variable `PYCAPACITY_BACKEND=python`. It also provides a general polytope projection `pycapacity_cpp.project_polytope`, with the same arguments as `pypoman.project_polytope`. See the [C++ acceleration docs](https://auctus-team.github.io/pycapacity/backend.html) for details and the [algorithms docs](https://auctus-team.github.io/pycapacity/algorithms.html) for timings.
 
 ### Package API docs
 

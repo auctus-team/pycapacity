@@ -15,7 +15,7 @@ import pycapacity.visual       # matplotlib plotting
 
 ## Optional extras
 
-- `pip install pycapacity[fast]` adds the compiled backend `pycapacity-cpp`: 6 to 47 times faster polytopes, used automatically (see [Performance and compiled backend](backend))
+- `pip install pycapacity[fast]` adds the compiled backend `pycapacity-cpp`: 6 to 50 times faster polytopes, used automatically (see [C++ acceleration](backend))
 - `pip install pycapacity[cvxopt]` adds `cvxopt` (GLPK): slightly faster linear programs for small problems, and the `'qp'` option of `human.torque_to_muscle_force`
 - `pip install pycddlib pypoman` adds the reference methods: the exact `pycapacity.polyhedral` functions, used for comparisons
 

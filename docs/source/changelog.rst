@@ -17,7 +17,7 @@ V3.0 (unreleased)
 * **Conversions** (``vertex_to_hspace``, ``hspace_to_vertex``, ``find_from_point_cloud``): one inequality per facet (the triangles of a facet used to give one inequality each), each vertex once, flat (lower dimensional) polytopes supported, clear ``ValueError`` for empty or unbounded sets; new ``algorithms.convex_hull_representations`` and ``algorithms.minkowski_sum_vertices``
 * ``hyper_plane_shift_method`` supports rank deficient matrices (e.g. the velocity polytope of a planar robot in 3D) and 1D outputs
 * ICHM (Python): fixed the facet keys (facets whose normals are permutations of each other were skipped, which could miss part of the polytope) and the 1D half-plane representation (``d`` was ``[max, -max]``)
-* Optional compiled backend ``pycapacity-cpp`` (folder ``cpp/``): HPSM, VEPOLI\ :sup:`2`, ICHM and the H->V conversion in C++, used automatically when installed (``algorithms.set_backend``), plus a general polytope projection ``pycapacity_cpp.project_polytope`` - `see the backend page <backend.html>`_
+* Optional compiled backend ``pycapacity-cpp`` (folder ``cpp/``): HPSM, VEPOLI\ :sup:`2`, ICHM and the H->V conversion in C++, used automatically when installed (``algorithms.set_backend``), plus a general polytope projection ``pycapacity_cpp.project_polytope`` - `see the C++ acceleration page <backend.html>`_
 * New examples: ``examples/scripts/polytope_operations.py``, ``backend_comparison.py``, ``general_projection.py``
 * Pinocchio examples and tutorials load the robots with ``robot_descriptions``
 * **cvxopt is now optional**: the LPs of the Python implementation (ICHM, Chebyshev ball, ``human.torque_to_muscle_force``) use HiGHS (``highspy``, new dependency, wheels for all platforms) and GLPK through ``cvxopt`` for small problems when it is installed (``pip install pycapacity[cvxopt]``); ``algorithms.set_lp_solver("glpk" | "highs" | "auto")``. ``torque_to_muscle_force(..., options="qp")`` still needs cvxopt.
@@ -31,11 +31,11 @@ V2.1.7 (02-2025)
 
 .. image:: images/mj_reachable.gif
   :height: 200
-  :alt: Alternative text
+  :alt: Reachable space of a robot in MuJoCo
 
 .. image:: images/mj_xarm7.gif
   :height: 200
-  :alt: Alternative text
+  :alt: Polytopes of an xArm7 robot in MuJoCo
 
 V2.1.6 (02-2025)
 ----------------
@@ -46,7 +46,7 @@ V2.1.6 (02-2025)
 
 .. image:: images/reachable.gif
   :height: 200
-  :alt: Alternative text
+  :alt: Reachable space of a robot
 
 V2.1.5 (02-2025)
 ----------------

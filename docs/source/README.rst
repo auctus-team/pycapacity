@@ -72,7 +72,7 @@ Robotic manipulator capacity metrics
 
 .. image:: https://raw.githubusercontent.com/auctus-team/pycapacity/master/images/robot.png
   :height: 250px
-  :alt: Alternative text
+  :alt: Capacity metrics of a robotic manipulator
 
 For the robotic manipulators the package integrates several velocity, force and acceleration capacity calculation functions based on ellipsoids:
 
@@ -101,7 +101,7 @@ And polytopes:
 
     .. math::  P_{\cap} = \mathcal{P}_{f1} \cap \mathcal{P}_{f1} \qquad P_{\oplus} = \mathcal{P}_{f1} \oplus \mathcal{P}_{f1} 
 
-Where :math:`J` is the robot jacobian matrix, :math:`f` is the vector of cartesian forces, :math:`\dot{x}` and :math:`\ddot{x}` are vectors fo cartesian velocities and accretions, :math:`\dot{q}` is the vector of the joint velocities and :math:`\tau` is the vector of joint torques.
+Where :math:`J` is the robot jacobian matrix, :math:`f` is the vector of cartesian forces, :math:`\dot{x}` and :math:`\ddot{x}` are vectors of cartesian velocities and accelerations, :math:`\dot{q}` is the vector of the joint velocities and :math:`\tau` is the vector of joint torques.
 
 - Reachable space approximation of in the desired horizon of interest :math:`\Delta t_{h}` using the convex polytope formulation:
 
@@ -131,7 +131,7 @@ Human musculoskeletal models capacity metrics
 
 .. image:: https://raw.githubusercontent.com/auctus-team/pycapacity/master/images/force.png
   :height: 250px
-  :alt: Alternative text
+  :alt: Capacity metrics of a human musculoskeletal model
 
 
 For the robotic manipulators the package integrates velocity, force and acceleration capacity calculation functions based on ellipsoids:
@@ -159,13 +159,13 @@ And polytopes:
 
     .. math:: P_{f} = \{f ~| J^Tf = NF,~ F_{min}\leq F\leq F_{max} \}
 
-Where :math:`J` is the model's jacobian matrix, :math:`L` si the muscle length jacobian matrix, :math:`N= -L^T` is the moment arm matrix, :math:`f` is the vector of cartesian forces, :math:`$\dot{x}` and :math:`\ddot{x}` are vectors fo cartesian velocities and accretions, :math:`\dot{q}` is the vector of the joint velocities, :math:`\tau` is the vector of joint torques, :math:`\dot{l}` is the vector of the muscle stretching velocities and :math:`F` is the vector of muscular forces. 
+Where :math:`J` is the model's jacobian matrix, :math:`L` is the muscle length jacobian matrix, :math:`N= -L^T` is the moment arm matrix, :math:`f` is the vector of cartesian forces, :math:`\dot{x}` and :math:`\ddot{x}` are vectors of cartesian velocities and accelerations, :math:`\dot{q}` is the vector of the joint velocities, :math:`\tau` is the vector of joint torques, :math:`\dot{l}` is the vector of the muscle stretching velocities and :math:`F` is the vector of muscular forces. 
 
 
 Algorithms and performance
 ---------------------------------------------
 
-The algorithms used for each metric, with their execution times, are described in :doc:`algorithms`; the optional compiled backend, which makes them 6 to 47 times faster, in :doc:`backend`.
+The algorithms used for each metric, with their execution times, are described in :doc:`algorithms`; the optional C++ implementation, which makes them 6 to 50 times faster, in :doc:`backend`.
 
 
 Compatible libraries

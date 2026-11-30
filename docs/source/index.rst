@@ -59,7 +59,7 @@ New in version 3.0
 
 * **Polytope operations**: ``P1 + P2``, ``P1 & P2``, ``A @ P``, ``P + x``, ``a * P``, ``P.contains(x)``, ``P.volume()``, ``P.reduce()`` - see :doc:`polytopes`
 * **Exact conversions** between the vertex and half-space representations, with one inequality per facet and support for flat (lower dimensional) polytopes
-* **Optional compiled backend** ``pycapacity-cpp``: the same functions, 6 to 47 times faster - see :doc:`backend`
+* **Optional compiled backend** ``pycapacity-cpp``: the same functions, 6 to 50 times faster - see :doc:`backend`
 * ``cvxopt`` is now optional: the linear programs use HiGHS, or GLPK when ``cvxopt`` is installed
 
 See the :doc:`changelog` for the details and for upgrading from v2.
@@ -78,7 +78,7 @@ See the :doc:`changelog` for the details and for upgrading from v2.
    Working with polytopes <polytopes>
    Polytope algorithms <algorithms>
    Comparison with other methods <comparison>
-   Performance and compiled backend <backend>
+   C++ acceleration <backend>
 
 .. toctree::
    :maxdepth: 2
