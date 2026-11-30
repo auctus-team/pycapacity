@@ -574,3 +574,9 @@ with mujoco.viewer.launch_passive(model, data) as viewer:
 
 See more examples in the [tutorials](https://auctus-team.github.io/pycapacity/examples/mujoco.html)
 
+
+
+## AI statement
+
+Parts of `pycapacity` v3.0 were developed with the help of the AI assistant Claude (Anthropic):
+mainly the extension of the compiled cpp backend `pycapacity-cpp`, some new polytope operations and conversions (`*`,`@`,`+`), and some optimisations of the existing algorithms. All the changes are tested against the existing Python implementation and the reference methods (cdd, pypoman).
