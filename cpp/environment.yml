@@ -9,10 +9,11 @@ name: pycapacity
 channels:
   - conda-forge
 dependencies:
-  - python>=3.9
+  - python>=3.10
   - numpy
   - scipy
-  - cvxopt
+  - highspy   # LP solver of the Python implementation
+  - cvxopt    # optional: GLPK, faster for small LPs
   - matplotlib
   # cddlib/gmp for pycddlib (pip section), used by pycapacity.polyhedral
   - cddlib

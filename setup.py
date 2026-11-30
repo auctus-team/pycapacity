@@ -15,7 +15,14 @@ setuptools.setup(
     url='https://github.com/auctus-team/pycapacity',
     license='MIT',
     packages = ['pycapacity'],
-    install_requires=['numpy','scipy','cvxopt>=1.2.6','matplotlib'],
+    install_requires=['numpy','scipy','highspy','matplotlib'],
+    extras_require={
+        # optional compiled backend: pip install pycapacity[fast]
+        'fast': ['pycapacity-cpp>=0.1'],
+        # GLPK through cvxopt: faster for small LPs, used instead of HiGHS when installed;
+        # also needed for human.torque_to_muscle_force(..., options="qp")
+        'cvxopt': ['cvxopt>=1.2.6'],
+    },
     classifiers=[
         "Programming Language :: Python :: 3",
         "License :: OSI Approved :: MIT License",

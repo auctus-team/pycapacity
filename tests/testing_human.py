@@ -1,5 +1,6 @@
 import pycapacity.human as human
 import numpy as np
+import pytest
 
 
 # test all the algos with random data at once
@@ -58,6 +59,7 @@ def test_human_torque_to_force_lp():
 
 # unit test for torque_to_muscle_force function with random data
 def test_human_torque_to_force_qp():
+    pytest.importorskip("cvxopt")  # the QP option needs cvxopt (optional dependency)
     L = 20 # nb muscles
     n = 5 # nb joints
     N = (np.random.rand(n,L)*2 -1)

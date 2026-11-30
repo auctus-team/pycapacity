@@ -71,8 +71,10 @@ def get_backend():
 
 def _cpp_active():
     return _cpp is not None and _backend in ("auto", "cpp")
-from cvxopt import matrix
-import cvxopt.glpk
+
+
+# LP solver of the Python implementation: GLPK (cvxopt) if installed, else HiGHS (highspy)
+from pycapacity._lp import LinearProgram, set_lp_solver, get_lp_solver
 
 
 def iterative_convex_hull_method(A, B, y_min, y_max, tol, P = None, bias = None,  G_in = None, h_in = None, G_eq = None, h_eq = None, max_iter=1000, verbose=False):
@@ -189,8 +191,8 @@ def iterative_convex_hull_method(A, B, y_min, y_max, tol, P = None, bias = None,
         M = np.linalg.pinv(A).dot(B)
         x_bias = -np.linalg.pinv(A).dot(bias)
         # - intersection with the image of the J^T 
-        Aeq = matrix(V2.T.dot(B)) 
-        beq = matrix(V2.T.dot(bias))
+        Aeq = V2.T.dot(B)
+        beq = V2.T.dot(bias)
         # for 1d jacobian case
         if m == 1:
             u = np.array([[1]])
@@ -228,11 +230,11 @@ def iterative_convex_hull_method(A, B, y_min, y_max, tol, P = None, bias = None,
         if nG != len(h_in):
             raise ValueError('ICHM: Vector h_in dimensions error - should have {:d} entries. In your case h_in.shape = {}.'.format(nG,len(h_in)))    
 
-        G = matrix(np.vstack((-np.identity(L),np.identity(L),G_in)))
-        h = matrix(np.hstack((list(-np.array(y_min)),y_max, h_in)))
+        G = np.vstack((-np.identity(L),np.identity(L),G_in))
+        h = np.hstack((-np.array(y_min, dtype=float).reshape(-1), np.array(y_max, dtype=float).reshape(-1), h_in))
     else:
-        G = matrix(np.vstack((-np.identity(L),np.identity(L))))
-        h = matrix(np.hstack((list(-np.array(y_min)),y_max)))
+        G = np.vstack((-np.identity(L),np.identity(L)))
+        h = np.hstack((-np.array(y_min, dtype=float).reshape(-1), np.array(y_max, dtype=float).reshape(-1)))
 
     if G_eq is not None:
         # check the size
@@ -243,31 +245,27 @@ def iterative_convex_hull_method(A, B, y_min, y_max, tol, P = None, bias = None,
         if nG != len(h_eq):
             raise ValueError('Vector h_in dimensions error - should have {:d} entries. In your case h_eq.shape = {}.'.format(nG,len(h_eq)))    
         if Aeq is not None:
-            Aeq = matrix(np.vstack((Aeq,G_eq)))
-            beq = matrix(np.vstack((beq,h_eq)))
+            Aeq = np.vstack((Aeq,G_eq))
+            beq = np.vstack((beq,h_eq))
         else:
-            Aeq = matrix(G_eq)
-            beq = matrix(h_eq)
+            Aeq = G_eq
+            beq = h_eq
 
-    #solvers.options['show_progress'] = False
-    solvers_opt = ""#"glpk"
-    #solvers.options['glpk'] = dict(msg_lev='GLP_MSG_OFF')
-    # solvers_opt.options['solver'] = 'mosek' # 'glpk'
+    # the same constraints for all the LPs, only the cost changes
+    lp = LinearProgram(G, h, Aeq, beq)
 
     linprog_count = 0
-
-    solvers_opt={'tm_lim': 100000, 'msg_lev': 'GLP_MSG_OFF', 'it_lim':10000}
 
     y_vert, x_p = [],[]
     for i in range(m):
         linprog_count = linprog_count + 2
-        c = matrix((u[:,i].T).dot(M))
-        res = cvxopt.glpk.lp(c=-c,  A=Aeq, b=beq, G=G,h=h, options=solvers_opt)
-        if res[1] is not None:
-            y_vert = stack(y_vert, res[1],'h')
-        res = cvxopt.glpk.lp(c=c,  A=Aeq, b=beq, G=G,h=h, options=solvers_opt)
-        if res[1] is not None:
-            y_vert = stack(y_vert, res[1],'h')
+        c = (u[:,i].T).dot(M)
+        res = lp.solve(-c)
+        if res is not None:
+            y_vert = stack(y_vert, res,'h')
+        res = lp.solve(c)
+        if res is not None:
+            y_vert = stack(y_vert, res,'h')
     x_p  = M.dot(y_vert) + x_bias
     z_vert = B.dot(y_vert) + bias
 
@@ -327,13 +325,10 @@ def iterative_convex_hull_method(A, B, y_min, y_max, tol, P = None, bias = None,
             # to figure out the direction of the LP
             dir = np.mean(face_normal.dot(x_p[:,face[0]] - x_center)) > 0
             # use linear programming to find a vertex in the face_normal direciton
-            c = matrix((face_normal).dot(M))
-            if dir:
-                res = cvxopt.glpk.lp(c=-c,  A=Aeq, b=beq, G=G,h=h, options=solvers_opt)
-            else:
-                res = cvxopt.glpk.lp(c=c,  A=Aeq, b=beq, G=G,h=h, options=solvers_opt)
-                
-            res = np.array(res[1])
+            c = (face_normal).dot(M)
+            res = lp.solve(-c if dir else c)
+            if res is None:
+                raise ValueError("ICHM: LP failed (the constraints have no solution, or the set is unbounded)")
 
             # vertex distance from the face
             distance = np.abs( face_normal.dot( M.dot(res) + x_bias) -face_normal.dot( x_p[:,face[0]] ))
@@ -653,13 +648,10 @@ def chebyshev_ball(A,b):
     norm_vector = np.reshape(np.linalg.norm(A, axis=1), (A.shape[0], 1))
     c = np.zeros((A.shape[1] + 1,))
     c[-1] = -1
-    G = matrix(np.hstack((A, norm_vector)))
-    h = matrix(b)
-    solvers_opt={'tm_lim': 100000, 'msg_lev': 'GLP_MSG_OFF', 'it_lim':10000}
-    res = cvxopt.glpk.lp(c=c,  G=G, h=h, options=solvers_opt)
-    if res[1] is None:
-        raise ValueError("chebyshev_ball: the polytope is empty or unbounded (LP status: {})".format(res[0]))
-    return np.array(res[1][:-1]).reshape((-1,)), np.array(res[1][-1]).reshape((-1,))
+    x = LinearProgram(np.hstack((A, norm_vector)), b).solve(c)
+    if x is None:
+        raise ValueError("chebyshev_ball: the polytope is empty or unbounded")
+    return x[:-1].reshape((-1,)), x[-1].reshape((-1,))
 
 
 # ---------------------------------------------------------------------------

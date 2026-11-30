@@ -20,6 +20,7 @@ V3.0 (unreleased)
 * Optional compiled backend ``pycapacity-cpp`` (folder ``cpp/``): HPSM, VEPOLI\ :sup:`2`, ICHM and the H->V conversion in C++, used automatically when installed (``algorithms.set_backend``), plus a general polytope projection ``pycapacity_cpp.project_polytope`` - `see the backend page <backend.html>`_
 * New examples: ``examples/scripts/polytope_operations.py``, ``backend_comparison.py``, ``general_projection.py``
 * Pinocchio examples and tutorials load the robots with ``robot_descriptions``
+* **cvxopt is now optional**: the LPs of the Python implementation (ICHM, Chebyshev ball, ``human.torque_to_muscle_force``) use HiGHS (``highspy``, new dependency, wheels for all platforms) and GLPK through ``cvxopt`` for small problems when it is installed (``pip install pycapacity[cvxopt]``); ``algorithms.set_lp_solver("glpk" | "highs" | "auto")``. ``torque_to_muscle_force(..., options="qp")`` still needs cvxopt.
 * **Upgrading from v2**: the functions keep their names, arguments and return types. Half-space representations computed from vertices can have fewer rows (one per facet instead of one per triangle), and the Minkowski sum returns only the vertices of the sum. The polytopes are the same, except where v2 was wrong (see the fixes above).
 
 V2.1.7 (02-2025)
