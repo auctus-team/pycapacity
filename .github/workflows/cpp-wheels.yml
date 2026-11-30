@@ -1,0 +1,100 @@
+# Wheels of the optional compiled backend pycapacity-cpp (folder cpp/).
+#
+# - on pull requests touching cpp/ (and manually): build and test the wheels
+# - on a tag cpp-vX.Y.Z: build, test and publish them to PyPI
+#
+# Each wheel is tested against the Python implementation of the repository
+# (cpp/tests, see [tool.cibuildwheel] in cpp/pyproject.toml).
+#
+# Publishing uses PyPI trusted publishing (no token): on pypi.org, add a
+# trusted publisher for the project "pycapacity-cpp" with this repository,
+# the workflow "cpp-wheels.yml" and the environment "pypi".
+
+name: pycapacity-cpp wheels
+
+on:
+  push:
+    tags: ["cpp-v*"]
+  pull_request:
+    paths: ["cpp/**", ".github/workflows/cpp-wheels.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build_wheels:
+    name: wheels ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest       # Linux x86_64
+          - os: ubuntu-24.04-arm    # Linux aarch64
+          - os: windows-latest      # Windows AMD64
+          - os: macos-14            # macOS arm64 and x86_64
+            archs: "arm64 x86_64"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install cibuildwheel
+        run: python -m pip install "cibuildwheel>=4.3,<5"
+
+      - name: Build and test wheels
+        run: python -m cibuildwheel cpp --output-dir wheelhouse
+        env:
+          CIBW_ARCHS_MACOS: ${{ matrix.archs }}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wheels-${{ matrix.os }}
+          path: wheelhouse/*.whl
+
+  build_sdist:
+    name: sdist
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build sdist
+        run: |
+          python -m pip install build
+          python -m build --sdist cpp --outdir dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sdist
+          path: dist/*.tar.gz
+
+  publish:
+    name: publish to PyPI
+    if: startsWith(github.ref, 'refs/tags/cpp-v')
+    needs: [build_wheels, build_sdist]
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check that the tag matches the package version
+        run: |
+          tag="${GITHUB_REF_NAME#cpp-v}"
+          version=$(python3 -c "import tomllib; print(tomllib.load(open('cpp/pyproject.toml','rb'))['project']['version'])")
+          echo "tag $tag, version $version"
+          test "$tag" = "$version"
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: dist

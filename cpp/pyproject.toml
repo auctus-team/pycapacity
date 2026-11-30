@@ -7,7 +7,7 @@ name = "pycapacity-cpp"
 version = "0.1.0"
 description = "Compiled (C++) polytope algorithms for pycapacity: HPSM, VEPOLI2 and ICHM"
 readme = "README.md"
-requires-python = ">=3.8"
+requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "Antun Skuric" }]
 dependencies = ["numpy"]
@@ -18,3 +18,18 @@ Homepage = "https://github.com/auctus-team/pycapacity"
 [tool.scikit-build]
 wheel.packages = ["python/pycapacity_cpp"]
 cmake.build-type = "Release"
+# only the Python module (not the install rules of the dependencies built from source)
+install.components = ["python"]
+install.strip = true
+
+# wheels for PyPI: built and tested by .github/workflows/cpp-wheels.yml
+[tool.cibuildwheel]
+# no free-threaded (cp3XXt) builds: the bindings are not declared free-threading safe
+skip = ["*-musllinux_*", "*-win32", "*_i686", "pp*", "cp3??t-*"]
+build-verbosity = 1
+# test every wheel against the Python implementation of the repository
+test-requires = ["pytest", "scipy", "matplotlib", "highspy"]
+test-command = "pip install --no-deps {project} && pytest {package}/tests -q"
+
+[tool.cibuildwheel.macos]
+environment = { MACOSX_DEPLOYMENT_TARGET = "11.0" }

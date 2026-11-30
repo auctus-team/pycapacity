@@ -53,14 +53,30 @@ conda install -c conda-forge cxx-compiler cmake ninja eigen qhull highs pybind11
 pip install ./cpp
 ```
 
-### pip only
+### pip
 
-A C++17 compiler and CMake are needed. Eigen and Qhull are downloaded during
-the build if they are not found; HiGHS is optional.
+Once released on PyPI, prebuilt wheels (Linux x86_64/aarch64, macOS
+arm64/x86_64, Windows x64, Python 3.10-3.15) need no compiler:
+
+```bash
+pip install pycapacity[fast]   # or: pip install pycapacity-cpp
+```
+
+From the sources, a C++17 compiler is needed (CMake comes from pip). Eigen,
+Qhull and HiGHS are downloaded and built during the build if they are not
+found:
 
 ```bash
 pip install ./cpp
 ```
+
+### Releasing
+
+The wheels are built and tested by `.github/workflows/cpp-wheels.yml`
+(cibuildwheel; every wheel runs `cpp/tests` against the Python
+implementation). Pull requests touching `cpp/` build them; a tag
+`cpp-vX.Y.Z` matching the version in `cpp/pyproject.toml` also publishes
+them to PyPI (trusted publishing, environment `pypi`).
 
 ## How the ICHM is made fast
 
