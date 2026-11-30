@@ -10,6 +10,11 @@ Currently, the following scripts are available where no dependencies are require
     - [Polytope](robot_random_model.py)
     - [Comparison Polytope and Ellipsoid](robot_random_polytope_ellispoid.py)
 - [Random human model](human_random_model.py)
+- [Polytope operations: Minkowski sum, intersection, frames, containment](polytope_operations.py)
+
+With the compiled backend (`pip install ./cpp`, see `cpp/README.md`):
+- [Python vs C++ backend timings](backend_comparison.py)
+- [General polytope projection (vs pypoman)](general_projection.py)
 
 The other scripts require additional dependencies:
 - [pinocchio](pinocchio_example.py)

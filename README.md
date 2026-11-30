@@ -2,7 +2,11 @@
 # An efficient task-space capacity calculation package for robotics and biomechanics
 
 
-> 📢 New version of the pycapacity package is out - version v2.1.7! - [see full changelog](https://auctus-team.github.io/pycapacity/changelog.html)
+> 📢 `pycapacity` **v3.0** is out! - [see full changelog](https://auctus-team.github.io/pycapacity/changelog.html)
+> - **Polytope operations**: `P1 + P2`, `P1 & P2`, `A @ P`, `P + x`, `a * P`, `P.contains(x)`, `P.volume()`, `P.reduce()` - [see below](#working-with-polytopes)
+> - **Exact conversions** between the vertex and half-space representations: one inequality per facet, only the extreme points as vertices, flat (lower dimensional) polytopes supported
+> - **Optional compiled backend** `pycapacity-cpp`: the same functions 6 to 47 times faster - [see below](#optional-compiled-backend-c)
+> - Bug fixes in the HPSM (rank deficient Jacobians) and the ICHM (missed facets in some symmetric problems)
 
 ## About 
 [![PyPI package](https://img.shields.io/pypi/v/pycapacity)](https://pypi.org/project/pycapacity/) [![Tests](https://github.com/auctus-team/pycapacity/actions/workflows/python-app.yml/badge.svg)](https://github.com/auctus-team/pycapacity/actions/workflows/python-app.yml) ![](https://img.shields.io/pypi/dm/pycapacity?color=blue&label=pip%20downloads)  [![Docs](https://github.com/auctus-team/pycapacity/actions/workflows/main.yml/badge.svg)](https://github.com/auctus-team/pycapacity/actions/workflows/main.yml) [![status](https://joss.theoj.org/papers/73f155afc0dfa7730792639ac374b348/status.svg)](https://joss.theoj.org/papers/73f155afc0dfa7730792639ac374b348)
@@ -32,7 +36,7 @@ Library | Example
  [pinocchio](https://github.com/stack-of-tasks/pinocchio) | [Tutorial](https://auctus-team.github.io/pycapacity/examples/pinocchio.html)
  [Robotics toolbox](https://github.com/petercorke/robotics-toolbox-python) | [Tutorial](https://auctus-team.github.io/pycapacity/examples/robotics_toolbox.html)
  [Robot Operating System (ROS)](https://ros.org/) | [Tutorial ](https://auctus-team.github.io/pycapacity/examples/ROS.html)
- [Mujoco](https://www.roboti.us/index.html)    | [Tutorial](https://auctus-team.github.io/pycapacity/examples/mujoco.html)
+ [Mujoco](https://mujoco.org/)    | [Tutorial](https://auctus-team.github.io/pycapacity/examples/mujoco.html)
 
 
 See [full API documentation and docs.](https://auctus-team.github.io/pycapacity/)
@@ -52,16 +56,12 @@ And polytopes:
 - Force polytope <br> `P_for = {f | J^T.f = t, t_min < t < t_max}`
 - Reachable space of the robot with a horizon `T`  <br> `P_x = {x | x = JM(-1)tT^2/2, t_min < t < t_max,   dq_min < M^(-1)tT < dq_max,   q_min < M^(-1)tT^2/2 < q_max}`
 - Force polytopes *Minkowski sum and intersection*
-- **NEW** 📢: Sampling-based reachable space approximation with a horizon `T` <br> `C_x = {x | x = f(q0 + dq*T), q_min < q0 + dq*T < q_max,   dq_min < dq < dq_max}`
+- Sampling-based reachable space approximation with a horizon `T` <br> `C_x = {x | x = f(q0 + dq*T), q_min < q0 + dq*T < q_max,   dq_min < dq < dq_max}`
 
-Where `J` is the robot jacobian matrix, `f` is the vector of cartesian forces,`dx` and `ddx` are vectors fo cartesian velocities and accretions, `dq` is the vector of the joint velocities and `t` is the vector of joint torques.
+Where `J` is the robot jacobian matrix, `f` is the vector of cartesian forces,`dx` and `ddx` are vectors of cartesian velocities and accelerations, `dq` is the vector of the joint velocities and `t` is the vector of joint torques.
 
 Reachable space polytope approximation is based on this paper: <br>
 [**Approximating robot reachable space using convex polytopes**](https://arxiv.org/pdf/2211.17054.pdf)<br> by Skuric, Antun, Vincent Padois, and David Daney. <br> In: Human-Friendly Robotics 2022: HFR: 15th International Workshop on Human-Friendly Robotics. Cham: Springer International Publishing, 2023.
-
-The force polytope functions have been implemented according to the paper:<br>
-[**On-line force capability evaluation based on efficient polytope vertex search**](https://arxiv.org/abs/2011.05226)<br> 
-by A.Skuric, V.Padois and D.Daney<br> Published on ICRA2021
 
 The force polytope functions have been implemented according to the paper:<br>
 [**On-line force capability evaluation based on efficient polytope vertex search**](https://arxiv.org/abs/2011.05226)<br> 
@@ -84,11 +84,11 @@ And polytopes:
 - Acceleration polytope <br> `P_acc = {ddx | ddx = J.M^(-1).N.F, F_min < F < F_max}`
 - Force polytope <br> `P_for = {f | J^T.f = N.F, F_min < F < F_max}`
 
-Where `J` is the model's jacobian matrix, `L` si the muscle length jacobian matrix, `N= -L^T` is the moment arm matrix, `f` is the vector of cartesian forces,`dx` and `ddx` are vectors fo cartesian velocities and accretions, `dq` is the vector of the joint velocities, `t` is the vector of joint torques, `dl` is the vector of the muscle stretching velocities and `F` is the vector of muscular forces. 
+Where `J` is the model's jacobian matrix, `L` is the muscle length jacobian matrix, `N= -L^T` is the moment arm matrix, `f` is the vector of cartesian forces,`dx` and `ddx` are vectors of cartesian velocities and accelerations, `dq` is the vector of the joint velocities, `t` is the vector of joint torques, `dl` is the vector of the muscle stretching velocities and `F` is the vector of muscular forces. 
 
 The force and velocity polytope functions have been implemented according to the paper:<br>
 [**On-line feasible wrench polytope evaluation based on human musculoskeletal models: an iterative convex hull method**](https://hal.inria.fr/hal-03369576)<br> 
-by A.Skuric, V.Padois, N.Rezzoug and D.Daney<br> Submitted to RAL & ICRA2022 
+by A.Skuric, V.Padois, N.Rezzoug and D.Daney<br> Published in RAL & ICRA2022 
 
 And the acceleration polytopes are resolved using the *Hyper-plane shifting method*:<br>
 [**Characterization of Parallel Manipulator Available Wrench Set Facets**](http://www.lirmm.fr/krut/pdf/2010_gouttefarde_ark-0602650368/2010_gouttefarde_ark.pdf)<br>
@@ -96,12 +96,12 @@ by Gouttefarde M., Krut S. <br>In: Lenarcic J., Stanisic M. (eds) Advances in Ro
 
 ## Polytope evaluation algorithms
 
-There are three methods implemented in this paper to resolve all the polytope calculations:
+There are three methods implemented in this package to resolve all the polytope calculations:
 - Hyper-plane shifting method (HPSM)
 - Iterative convex hull method (ICHM)
 - Vertex enumeration algorithm (VEPOLI2)
 
-All of the methods are implemented in the module `pycapacity.algorithms` and can be used as standalone functions.  See in [docs for more info](https://auctus-team.github.io/pycapacity/pycapacity.algorithms.html#). 
+All of the methods are implemented in the module `pycapacity.algorithms` and can be used as standalone functions.  See in [docs for more info](https://auctus-team.github.io/pycapacity/pycapacity.algorithms.html#). All three are also available in C++ in the [optional compiled backend](#optional-compiled-backend-c).
 
 ### Hyper-plane shifting method (HPSM)
 
@@ -118,7 +118,7 @@ The method is a part of the `pycapacity.algorithms` module `hyper_plane_shift_me
 
 ### Iterative convex-hull method (ICHM)
 [**On-line feasible wrench polytope evaluation based on human musculoskeletal models: an iterative convex hull method**](https://hal.inria.fr/hal-03369576)<br> 
-by A.Skuric, V.Padois, N.Rezzoug and D.Daney<br> Submitted to RAL & ICRA2022 
+by A.Skuric, V.Padois, N.Rezzoug and D.Daney<br> Published in RAL & ICRA2022 
 
 This method finds both vertex and half-space representation of the class of polytopes:
 ```
@@ -143,6 +143,38 @@ To find the half-space representation (faces) of the polytope after finding the 
 
 The method is a part of the `pycapacity.algorithms` module `vertex_enumeration_vepoli2`. See the [docs for more info](https://auctus-team.github.io/pycapacity/pycapacity.algorithms.html#pycapacity.algorithms.vertex_enumeration_vepoli2)
 
+## Working with polytopes
+
+All the functions return a `Polytope` object (`pycapacity.objects`), which keeps the vertex and half-space representations and converts between them when needed, with one inequality per facet and only the extreme points as vertices. Polytopes can be combined with the usual operators:
+
+```python
+from pycapacity.robot import force_polytope
+from pycapacity.objects import Polytope
+
+P1 = force_polytope(J1, t_max, t_min)   # two arms holding the same object
+P2 = force_polytope(J2, t_max, t_min)
+
+both   = P1 + P2        # Minkowski sum: forces the two arms can apply together
+common = P1 & P2        # intersection: forces each arm can apply on its own
+P_tool = R.T @ P1       # linear map, e.g. the polytope in a rotated tool frame
+P_left = both - f_hold  # translation: capacity left after holding a weight
+P_half = 0.5 * P1       # scaling
+
+both.contains(f_task)   # are the task forces (columns) feasible?
+both.volume()
+common.reduce()         # minimal representation
+Polytope.from_points(X) # convex hull of a point cloud
+```
+
+Flat (lower dimensional) polytopes, such as the velocity polytope of a planar arm seen in 3D, are handled as well. See the [example script](examples/scripts/polytope_operations.py) and the [docs](https://auctus-team.github.io/pycapacity/examples/manipulating_polytopes.html).
+
+### Upgrading from v2
+
+The functions keep their names, arguments and return types. What can change in the results:
+- the half-space representations `H`, `d` computed from vertices have one row per facet (v2 gave one row per triangle of the facet, so `H` can now have fewer rows); `face_indices` are still triangles for plotting
+- the Minkowski sum returns only the vertices of the sum (v2 could also return points on its boundary)
+- the polytopes themselves are the same, except where v2 was wrong (rank deficient Jacobians in the HPSM, some symmetric problems in the ICHM)
+
 ## Installation
 
 All you need to do to install it is:
@@ -166,6 +198,27 @@ Other way to install the code is by installing it directly from the git repo:
 ```
 pip install git+https://github.com/auctus-team/pycapacity.git
 ```
+
+### Optional compiled backend (C++)
+
+The package `pycapacity-cpp` (in the [`cpp`](cpp) folder) implements the HPSM, VEPOLI2 and ICHM in C++. When it is installed, `pycapacity` uses it automatically, with the same functions, inputs and outputs, and whole `robot.*` / `human.*` calls become 6 to 47 times faster (for example, the force polytope of a 50-muscle arm model in about 1 ms instead of about 40 ms). From the repository folder, with conda:
+
+```bash
+conda env create -f cpp/environment.yml   # pycapacity + compiled backend
+# or, in an existing conda environment
+conda install -c conda-forge cxx-compiler cmake ninja eigen qhull highs pybind11 scikit-build-core
+pip install ./cpp
+```
+
+Switch between the implementations at any time:
+
+```python
+import pycapacity.algorithms as algos
+algos.get_backend()          # 'cpp' or 'python'
+algos.set_backend("python")  # or "cpp", "auto" (default: cpp if installed)
+```
+
+or with the environment variable `PYCAPACITY_BACKEND=python`. It also provides a general polytope projection `pycapacity_cpp.project_polytope`, with the same arguments as `pypoman.project_polytope`. See the [backend docs](https://auctus-team.github.io/pycapacity/backend.html) for details and timings.
 
 ### Package API docs
 
@@ -301,13 +354,13 @@ import pinocchio as pin
 import numpy as np
 import time
 
-from example_robot_data import load
+from robot_descriptions.loaders.pinocchio import load_robot_description
 
 # import pycapacity 
 import pycapacity as pycap
 
-# get panda robot usinf example_robot_data
-robot = load('panda')
+# get panda robot using robot_descriptions
+robot = load_robot_description('panda_description')
 
 # get joint position ranges
 q_max = robot.model.upperPositionLimit.T
@@ -521,3 +574,9 @@ with mujoco.viewer.launch_passive(model, data) as viewer:
 
 See more examples in the [tutorials](https://auctus-team.github.io/pycapacity/examples/mujoco.html)
 
+
+
+## AI statement
+
+Parts of `pycapacity` v3.0 were developed with the help of the AI assistant Claude (Anthropic):
+mainly the extension of the compiled cpp backend `pycapacity-cpp`, some new polytope operations and conversions (`*`,`@`,`+`), and some optimisations of the existing algorithms. All the changes are tested against the existing Python implementation and the reference methods (cdd, pypoman).

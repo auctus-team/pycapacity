@@ -1,5 +1,5 @@
 # Pinocchio examples 
-![](https://github.com/stack-of-tasks/pinocchio/raw/master/doc/images/pinocchio-logo-large.png)
+![](https://raw.githubusercontent.com/stack-of-tasks/pinocchio/devel/doc/images/pinocchio-logo-large.png)
 
 This is an example tutorial of how to setup `pinocchio` with `pycapacity` to calculate and visualise the robot capacities
 
@@ -14,9 +14,9 @@ Install the `pinocchio` library
 ```
 pip install pin
 ```
-Install an additional library with robot data `example_robot_data` provided by pinocchio community as well [more info](https://github.com/Gepetto/example-robot-data)
+Install an additional library with robot data `robot_descriptions` (it downloads the robot descriptions on first use) [more info](https://github.com/robot-descriptions/robot_descriptions.py)
 ```
-pip install example-robot-data
+pip install robot_descriptions
 ```
 Finally install the visualisation library `meshcat` that is compatible with pinocchio simple and powerful visualisaiton library [more info](https://pypi.org/project/meshcat/)
 ```
@@ -43,11 +43,11 @@ dependencies:
   - conda-forge::pinocchio
   - conda-forge::gepetto-viewer
   - conda-forge::gepetto-viewer-corba
-  - conda-forge::example-robot-data
   - conda-forge::meshcat-python
   - pip
   - pip:
     - pycapacity
+    - robot_descriptions
 ```
 And create a new ready to go environment:
 ```
@@ -65,13 +65,12 @@ conda activate pio_examples
 Install all the needed packages
 ```bash
 conda install -c conda-forge pinocchio 
-conda install -c conda-forge example-robot-data 
 conda install -c conda-forge gepetto-viewer
 ```
 
-Then install `pycapacity` for the workspace analysis
+Then install `pycapacity` for the workspace analysis and `robot_descriptions` for the robot models
 ```bash
-pip install pycapacity
+pip install pycapacity robot_descriptions
 ```
 
 <div class="admonition-new-examples admonition">
@@ -92,9 +91,9 @@ Calculating the force polytope and ellipsoid of the panda robot and visualising 
 import pinocchio as pin
 import numpy as np
 
-from example_robot_data import load
+from robot_descriptions.loaders.pinocchio import load_robot_description
 
-robot = load('panda')
+robot = load_robot_description('panda_description')
 
 # Display a robot configuration.
 # q0 = pin.neutral(robot.model)
@@ -145,13 +144,13 @@ import pinocchio as pin
 import numpy as np
 import time
 
-from example_robot_data import load
+from robot_descriptions.loaders.pinocchio import load_robot_description
 
 # import pycapacity 
 import pycapacity as pycap
 
-# get panda robot usinf example_robot_data
-robot = load('panda')
+# get panda robot using robot_descriptions
+robot = load_robot_description('panda_description')
 
 # get joint position ranges
 q_max = robot.model.upperPositionLimit.T
@@ -220,10 +219,10 @@ Calculating the velocity polytope and ellipsoid of the panda robot and visualisi
 import pinocchio as pin
 import numpy as np
 
-from example_robot_data import load
+from robot_descriptions.loaders.pinocchio import load_robot_description
 
-# get panda robot usinf example_robot_data
-robot = load('panda')
+# get panda robot using robot_descriptions
+robot = load_robot_description('panda_description')
 
 # get joint position ranges
 q_max = robot.model.upperPositionLimit.T

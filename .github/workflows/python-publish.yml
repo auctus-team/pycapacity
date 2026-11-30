@@ -17,6 +17,8 @@ permissions:
 
 jobs:
   release-build:
+    # releases of the compiled backend (tags cpp-v*) are published by cpp-wheels.yml
+    if: ${{ !startsWith(github.event.release.tag_name, 'cpp-v') }}
     runs-on: ubuntu-latest
 
     steps:

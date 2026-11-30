@@ -8,7 +8,7 @@ WARNING it might take some time to run (more than 1 minute - usually less then 5
 Dependencies:
     - pycapacity
     - pinocchio
-    - example-robot-data
+    - robot_descriptions
 
 """
 import pycapacity.robot as capacity # robot capacity module
@@ -20,10 +20,10 @@ import pinocchio as pin
 import numpy as np
 import time
 
-from example_robot_data import load
+from robot_descriptions.loaders.pinocchio import load_robot_description
 
-# get panda robot using example_robot_data
-robot = load('panda')
+# get panda robot using robot_descriptions
+robot = load_robot_description('panda_description')
 
 # get joint position ranges
 q_max = robot.model.upperPositionLimit.T

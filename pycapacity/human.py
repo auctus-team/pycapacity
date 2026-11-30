@@ -13,8 +13,7 @@ This is a python module which implements different human performance metrics bas
 """
 
 import numpy as np
-from cvxopt import matrix
-import cvxopt.glpk
+from pycapacity._lp import LinearProgram
 
 # import the algos
 from pycapacity.algorithms import *
@@ -355,21 +354,23 @@ def torque_to_muscle_force(N, F_min, F_max, tau, options="lp"):
 
     L = len(F_min)
     if "lp" in options :
-        solvers_opt={'tm_lim': 100000, 'msg_lev': 'GLP_MSG_OFF', 'it_lim':1000}
-        c = matrix(np.ones(L)/F_range)
-        A = matrix(N)
+        c = np.ones(L)/F_range
         b = np.array(tau).astype('float')
-        b = matrix(b)
-        G = matrix(np.vstack((np.eye(L),-np.eye(L))))
-        h = matrix(np.hstack((F_max, list(-np.array(F_min)))))
-        res = cvxopt.glpk.lp(c=c,G=G,h=h,A=A,b=b,options=solvers_opt)
-        # print(tau)
-        if res[1] != None:
-            return list(res[1])
+        G = np.vstack((np.eye(L),-np.eye(L)))
+        h = np.hstack((F_max, -np.array(F_min)))
+        res = LinearProgram(G, h, N, b).solve(c)
+        if res is not None:
+            return list(res.reshape(-1))
         else:
             print("None")
             return F_min
     else:
+        try:
+            import cvxopt
+            import cvxopt.solvers
+            from cvxopt import matrix
+        except ImportError:
+            raise ImportError("torque_to_muscle_force with the 'qp' option needs cvxopt: pip install cvxopt")
         cvxopt.solvers.options['show_progress'] = False
         P = matrix(np.eye(L)/F_range/F_range)
         q = matrix(np.zeros(L))

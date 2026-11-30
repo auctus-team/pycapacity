@@ -1,0 +1,36 @@
+# conda environment with pycapacity and its compiled backend pycapacity-cpp
+#
+#   conda env create -f cpp/environment.yml     (from the pycapacity folder)
+#   conda activate pycapacity
+#
+# Everything comes from conda-forge; the C++ part is compiled during the
+# install (about a minute), no system compiler or library is needed.
+name: pycapacity
+channels:
+  - conda-forge
+dependencies:
+  - python>=3.10
+  - numpy
+  - scipy
+  - highspy   # LP solver of the Python implementation
+  - cvxopt    # optional: GLPK, faster for small LPs
+  - matplotlib
+  # cddlib/gmp for pycddlib (pip section), used by pycapacity.polyhedral
+  - cddlib
+  - gmp
+  # to build pycapacity-cpp
+  - cxx-compiler
+  - cmake>=3.18
+  - ninja
+  - eigen=3.4
+  - qhull
+  - highs
+  - pybind11
+  - scikit-build-core
+  - pytest
+  - pip
+  - pip:
+      - pycddlib>=3   # optional: exact methods in pycapacity.polyhedral
+      - pypoman
+      - -e ..   # pycapacity (editable)
+      - .       # pycapacity-cpp

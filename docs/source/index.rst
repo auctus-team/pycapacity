@@ -3,7 +3,7 @@ An efficient task-space capacity calculation package for robotics and biomechani
 
 .. Note::
 
-  | 📢 New version of the ``pycapacity`` package is out- version v2.1! - `see full changelog <changelog>`_
+  | 📢 ``pycapacity`` v3.0 is out: polytope operations, exact conversions and an optional compiled backend - `see full changelog <changelog>`_
 
 |
 .. image:: https://img.shields.io/pypi/v/pycapacity
@@ -55,6 +55,7 @@ Learn more about the ``pycapacity`` package
     About <README.md>
     🌟 Implemented Algorithms <algorithms.rst>
     🚀 Installation <install.md>
+    ⚡ Compiled backend (C++) <backend.rst>
     📄 API Docs <pycapacity>
     📝 Contributing & Issues <contirbuting.md>
     🎓 Tutorials <examples/index>
