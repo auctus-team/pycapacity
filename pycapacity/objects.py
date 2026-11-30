@@ -4,8 +4,8 @@ Overview
 
 There two  genertic classes implemented in this module:
 
-* `Polytope <#pycapacity\.objects\.Polytope>`_: A generic class representing a polytope with different representations (vertex, half-plane, face)
-* `Ellipsoid <#pycapacity\.objects\.Ellipsoid>`_: A generic class representing an ellipsoid with a list of radii and rotation matrix
+* `Polytope <#pycapacity\\.objects\\.Polytope>`_: A generic class representing a polytope with different representations (vertex, half-plane, face)
+* `Ellipsoid <#pycapacity\\.objects\\.Ellipsoid>`_: A generic class representing an ellipsoid with a list of radii and rotation matrix
 """
 
 from pycapacity.algorithms import *
@@ -19,18 +19,18 @@ class Polytope:
     Vertex representation is a list of vertices of the polytope
 
     .. math::
-        \mathcal{H}\!-\!rep = \{x \in \mathbb{R}^n | Hx \leq d \}
+        \\mathcal{H}\\!-\\!rep = \\{x \\in \\mathbb{R}^n | Hx \\leq d \\}
 
         
     Half-plane representation is a list of inequalities defining the polytope
 
     .. math::
-        \mathcal{V}\!-\!rep = \{x_{v1},~ x_{v2},~ \ldots, ~x_{vn} \}
+        \\mathcal{V}\\!-\\!rep = \\{x_{v1},~ x_{v2},~ \\ldots, ~x_{vn} \\}
 
     Face representation is a list of triangles forming faces of the polytope, each triangle is represented as a list of tree vertices
 
     .. math::
-        \mathcal{F}\!-\!rep = \{ [x_{v1},~ x_{v2}, ~x_{v2}],  ~ \ldots , ~[x_{vi},~ x_{vj}, ~x_{vk}], \ldots \}
+        \\mathcal{F}\\!-\\!rep = \\{ [x_{v1},~ x_{v2}, ~x_{v2}],  ~ \\ldots , ~[x_{vi},~ x_{vj}, ~x_{vk}], \\ldots \\}
 
 
     :ivar vertices: vertex representation of the polytope
@@ -352,9 +352,9 @@ class Ellipsoid:
     every column of the rotation matrix is a vector of the ellipsoid's axes
 
     .. math::
-        \mathcal E = \{x ~|~ x^T R^T W R x \leq 1 \}
+        \\mathcal E = \\{x ~|~ x^T R^T W R x \\leq 1 \\}
 
-    where :math:`W = diag(r_1^{-2}, r_2^{-2}, \ldots, r_n^{-2})` and :math:`r_i` are radii of the ellipsoid, while :math:`R` is the rotation matrix
+    where :math:`W = diag(r_1^{-2}, r_2^{-2}, \\ldots, r_n^{-2})` and :math:`r_i` are radii of the ellipsoid, while :math:`R` is the rotation matrix
     
 
     :ivar center: ellipsoid center

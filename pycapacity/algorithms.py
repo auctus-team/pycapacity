@@ -4,25 +4,25 @@ Overview
 
 There are three main polytope evaluation algorithms implemented:
 
-* `hyper_plane_shift_method <#pycapacity\.algorithms\.hyper_plane_shift_method>`_: Hyper plane shifting method implementation used to find half-space representation of problems of a form 
+* `hyper_plane_shift_method <#pycapacity\\.algorithms\\.hyper_plane_shift_method>`_: Hyper plane shifting method implementation used to find half-space representation of problems of a form 
 
-.. math:: P = \{x~ |~ y = Ax,\quad x_{min} <= x <= x_{max}\}
+.. math:: P = \\{x~ |~ y = Ax,\\quad x_{min} <= x <= x_{max}\\}
 
-* `vertex_enumeration_vepoli2  <#pycapacity\.algorithms\.vertex_enumeration_vepoli2>`_: Efficient vertex enumeration algorithm for a problem of a form: 
+* `vertex_enumeration_vepoli2  <#pycapacity\\.algorithms\\.vertex_enumeration_vepoli2>`_: Efficient vertex enumeration algorithm for a problem of a form: 
 
-.. math:: P = \{x~ |~ Ax = b,\quad b_{min} \leq b \leq b_{max}\}
+.. math:: P = \\{x~ |~ Ax = b,\\quad b_{min} \\leq b \\leq b_{max}\\}
 
-* `iterative_convex_hull_method <#pycapacity\.algorithms\.iterative_convex_hull_method>`_: A function calculating the polytopes given by the equations form: 
+* `iterative_convex_hull_method <#pycapacity\\.algorithms\\.iterative_convex_hull_method>`_: A function calculating the polytopes given by the equations form: 
 
-.. math:: P = \{x~ |~ Ax = By,\quad y_{min} \leq y \leq y_{max}\}
+.. math:: P = \\{x~ |~ Ax = By,\\quad y_{min} \\leq y \\leq y_{max}\\}
 
 Additionally this module implements different helping functions to half-plane and vertex representation manipulations of the polytopes:
 
-* `hspace_to_vertex <#pycapacity\.algorithms\.hspace_to_vertex>`_: Function transforming H-representation to V-representation
-* `vertex_to_hspace <#pycapacity\.algorithms\.vertex_to_hspace>`_: Function transforming V-representation to H-representation
-* `vertex_to_faces <#pycapacity\.algorithms\.vertex_to_faces>`_: Helping function transforming vertices of the polytope to a triangulated faces
-* `convex_hull_representations <#pycapacity\.algorithms\.convex_hull_representations>`_: Vertices, half-spaces and faces of the convex hull of a point cloud (one Qhull call)
-* `minkowski_sum_vertices <#pycapacity\.algorithms\.minkowski_sum_vertices>`_: Vertices of the Minkowski sum of two polytopes
+* `hspace_to_vertex <#pycapacity\\.algorithms\\.hspace_to_vertex>`_: Function transforming H-representation to V-representation
+* `vertex_to_hspace <#pycapacity\\.algorithms\\.vertex_to_hspace>`_: Function transforming V-representation to H-representation
+* `vertex_to_faces <#pycapacity\\.algorithms\\.vertex_to_faces>`_: Helping function transforming vertices of the polytope to a triangulated faces
+* `convex_hull_representations <#pycapacity\\.algorithms\\.convex_hull_representations>`_: Vertices, half-spaces and faces of the convex hull of a point cloud (one Qhull call)
+* `minkowski_sum_vertices <#pycapacity\\.algorithms\\.minkowski_sum_vertices>`_: Vertices of the Minkowski sum of two polytopes
 
 """
 
@@ -81,19 +81,19 @@ def iterative_convex_hull_method(A, B, y_min, y_max, tol, P = None, bias = None,
     """
     A function calculating the polytopes of achievable x for equations form:
 
-    .. math:: P_x = \{x~ |~ Ax = By,\quad y_{min} \leq y \leq y_{max}\}
+    .. math:: P_x = \\{x~ |~ Ax = By,\\quad y_{min} \\leq y \\leq y_{max}\\}
 
     (optionally - additional projection matrix)
 
-    .. math:: P_x = \{x~ |~Pz = x,~~ Az = By,\quad y_{min} \leq y \leq y_{max}\}
+    .. math:: P_x = \\{x~ |~Pz = x,~~ Az = By,\\quad y_{min} \\leq y \\leq y_{max}\\}
 
     (optionally - additional bias :math:`b`)
 
-    .. math:: P_x = \{x~ |~Ax = By - b, \quad y_{min} \leq y \leq y_{max}\}
+    .. math:: P_x = \\{x~ |~Ax = By - b, \\quad y_{min} \\leq y \\leq y_{max}\\}
 
     (optionally - additional inequality constaints)
 
-    .. math:: G_{in} y \leq h_{in}    
+    .. math:: G_{in} y \\leq h_{in}    
     
     (optionally - additional equality constaints)
 
@@ -101,7 +101,7 @@ def iterative_convex_hull_method(A, B, y_min, y_max, tol, P = None, bias = None,
 
     Finally, the most general equation supported is
 
-    .. math:: P_x = \{x~ |~Pz = x,~~ Az = By,~~ G_{in} y \leq h_{in} ,~~ G_{eq} y = h_{eq}, ~~ y_{min} \leq y \leq y_{max}\}
+    .. math:: P_x = \\{x~ |~Pz = x,~~ Az = By,~~ G_{in} y \\leq h_{in} ,~~ G_{eq} y = h_{eq}, ~~ y_{min} \\leq y \\leq y_{max}\\}
 
     Note:
         On-line feasible wrench polytope evaluation based on human musculoskeletal models: an iterative convex hull method
@@ -114,7 +114,7 @@ def iterative_convex_hull_method(A, B, y_min, y_max, tol, P = None, bias = None,
         y_max: maximal values
         tol: tolerance for the polytope calculation
         P: an additional projection matrix 
-        bias: bias in the intermediate space: :math:`Ax = By - b` (e.g. the gravity torque for :math:`J^Tf = NF - \tau_g`)
+        bias: bias in the intermediate space: :math:`Ax = By - b` (e.g. the gravity torque for :math:`J^Tf = NF - \\tau_g`)
         G_in: matrix - inegality constraint G_in y < h_in
         h_in: vector - inegality constraint G_in y < h_in
         G_eq: matrix - equality constraint G_eq y = h_eq
@@ -379,7 +379,7 @@ def hyper_plane_shift_method(A, x_min, x_max, tol = 1e-15):
     """
     Hyper plane shifting method implementation used to solve problems of a form:
 
-    .. math:: P = \{y~ |~y = Ax, \quad x_{min} \leq x \leq x_{max}\}
+    .. math:: P = \\{y~ |~y = Ax, \\quad x_{min} \\leq x \\leq x_{max}\\}
 
     Note:
         *Gouttefarde M., Krut S. (2010) Characterization of Parallel Manipulator Available Wrench Set Facets. In: Lenarcic J., Stanisic M. (eds) Advances in Robot Kinematics: Motion in Man and Machine. Springer, Dordrecht*
@@ -487,11 +487,11 @@ def vertex_enumeration_vepoli2(A, b_max, b_min, b_bias = None):
     """
     Efficient vertex enumeration algorithm for a problem of a form:
     
-    .. math:: P = \{x~ |~Ax = b, \quad b_{min} \leq b \leq b_{max}\}
+    .. math:: P = \\{x~ |~Ax = b, \\quad b_{min} \\leq b \\leq b_{max}\\}
 
     Optional (bias :math:`b_{bias}` can be added): 
     
-    .. math:: P = \{x~ |~Ax = b - b_{bias}, \quad b_{min} \leq b \leq b_{max}\}
+    .. math:: P = \\{x~ |~Ax = b - b_{bias}, \\quad b_{min} \\leq b \\leq b_{max}\\}
 
     Note:
         On-line force capability evaluation based on efficient polytope vertex search

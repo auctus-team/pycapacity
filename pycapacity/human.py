@@ -5,10 +5,10 @@ Overview
 This is a python module which implements different human performance metrics based on their musculoskeletal models
 
 
-* acceleration `polytope <#pycapacity\.human\.acceleration_polytope>`_ and `ellipsoid <#pycapacity\.human\.acceleration_ellipsoid>`_
-* velocity (manipulability) `polytope <#pycapacity\.human\.velocity_polytope>`_ and `ellipsoid <#pycapacity\.human\.velocity_ellipsoid>`_
-* force `polytope <#pycapacity\.human\.force_polytope>`_ and `ellipsoid <#pycapacity\.human\.force_ellipsoid>`_
-* `joint torque polytope <#pycapacity\.human\.joint_torques_polytope>`_
+* acceleration `polytope <#pycapacity\\.human\\.acceleration_polytope>`_ and `ellipsoid <#pycapacity\\.human\\.acceleration_ellipsoid>`_
+* velocity (manipulability) `polytope <#pycapacity\\.human\\.velocity_polytope>`_ and `ellipsoid <#pycapacity\\.human\\.velocity_ellipsoid>`_
+* force `polytope <#pycapacity\\.human\\.force_polytope>`_ and `ellipsoid <#pycapacity\\.human\\.force_ellipsoid>`_
+* `joint torque polytope <#pycapacity\\.human\\.joint_torques_polytope>`_
 
 """
 
@@ -25,11 +25,11 @@ def velocity_ellipsoid(J, N, dl_max):
     """
     Human musculoskeletal velocity ellipsoid calculation
 
-    .. math:: E_f = \{\dot{x}~ |~ J\dot{q} = \dot{x},~ L\dot{q} = \dot{l} \quad ||W^{-1}\dot{l}|| \leq 1\}
+    .. math:: E_f = \\{\\dot{x}~ |~ J\\dot{q} = \\dot{x},~ L\\dot{q} = \\dot{l} \\quad ||W^{-1}\\dot{l}|| \\leq 1\\}
    
     where
 
-    .. math:: W=diag(\dot{l}_{max})
+    .. math:: W=diag(\\dot{l}_{max})
     
     Args:
         J: position jacobian
@@ -56,7 +56,7 @@ def acceleration_ellipsoid(J, M, N, F_max):
     """
     Human musculoskeletal acceleration ellipsoid calculation (dynamic manipulability ellipsoid)
    
-    .. math:: E_a = \{\ddot{x}~ |~ \ddot{x} = JM^{-1}NF, \quad ||W^{-1}F|| \leq 1\}
+    .. math:: E_a = \\{\\ddot{x}~ |~ \\ddot{x} = JM^{-1}NF, \\quad ||W^{-1}F|| \\leq 1\\}
 
     where
 
@@ -87,7 +87,7 @@ def force_ellipsoid(J, N, F_max):
     """
     Human musculoskeletal force ellipsoid calculation
 
-    .. math:: E_f = \{f~ |~ NF  = J^Tf,\quad ||W^{-1}F|| \leq 1\}
+    .. math:: E_f = \\{f~ |~ NF  = J^Tf,\\quad ||W^{-1}F|| \\leq 1\\}
 
     where
 
@@ -119,7 +119,7 @@ def joint_torques_polytope(N, F_min, F_max, tol=1e-5, options=None):
     A function calculating the polytopes of achievable joint torques
     based on the moment arm matrix `N` :
     
-    .. math:: P_{t} = \{ \\tau ~ | ~ \\tau= NF, \quad F_{min} \leq F \leq F_{max}\}
+    .. math:: P_{t} = \\{ \\tau ~ | ~ \\tau= NF, \\quad F_{min} \\leq F \\leq F_{max}\\}
 
     Based on the ``hyper_plane_shifting_method`` algorithm.
 
@@ -151,7 +151,7 @@ def acceleration_polytope(J, N, M, F_min, F_max, tol=1e-5, options=None):
     A function calculating the polytopes of achievable accelerations
     based on the jacobian matrix `J`, moment arm matrix `N` and mass matrix `M`
 
-    .. math:: P_{a} = \{ \ddot{x} ~ | ~ \ddot{x} = JM^{-1}NF, \quad F_{min} \leq F \leq F_{max}\}
+    .. math:: P_{a} = \\{ \\ddot{x} ~ | ~ \\ddot{x} = JM^{-1}NF, \\quad F_{min} \\leq F \\leq F_{max}\\}
 
     Based on the ``hyper_plane_shifting_method`` algorithm (default) or the ``iterative_convex_hull_method`` algorithm (options['algorithm'] = 'ichm').
 
@@ -198,11 +198,11 @@ def force_polytope(J, N, F_min, F_max, tol, torque_bias=None, options=None):
     A function calculating the polytopes of achievable forces based 
     on the jacobian matrix `J` and moment arm matrix `N`
 
-    .. math:: P_{f} = \{ f ~ | ~ J^Tf = NF, \quad F_{min} \leq F \leq F_{max}\}
+    .. math:: P_{f} = \\{ f ~ | ~ J^Tf = NF, \\quad F_{min} \\leq F \\leq F_{max}\\}
 
     optionally an additional bias :math:`\\tau_{bias}` can be added
         
-    .. math:: P_{f} = \{ f ~ | ~ J^Tf = NF + \\tau_{bias}, \quad F_{min} \leq F \leq F_{max}\}
+    .. math:: P_{f} = \\{ f ~ | ~ J^Tf = NF + \\tau_{bias}, \\quad F_{min} \\leq F \\leq F_{max}\\}
 
     Based on the ``iterative_convex_hull_method`` algorithm.
 
@@ -241,15 +241,15 @@ def velocity_polytope(J, N=None, dl_min=None , dl_max=None, dq_max=None, dq_min=
 
     If only muscle contraction velocity limits are given
 
-    .. math:: P_{v,\dot{l}} = \{ \dot{x} ~ | ~ L\dot{q} = \dot{l},~~ J\dot{q} = \dot{x}, \quad \dot{l}_{min} \leq \dot{l} \leq \dot{l}_{max}\}
+    .. math:: P_{v,\\dot{l}} = \\{ \\dot{x} ~ | ~ L\\dot{q} = \\dot{l},~~ J\\dot{q} = \\dot{x}, \\quad \\dot{l}_{min} \\leq \\dot{l} \\leq \\dot{l}_{max}\\}
 
     If only joint velocity limits are given
 
-    .. math:: P_{v,\dot{q}} = \{ \dot{x} ~ | ~ J\dot{q} = \dot{x}, \quad \dot{q}_{min} \leq \dot{q} \leq \dot{q}_{max}\}
+    .. math:: P_{v,\\dot{q}} = \\{ \\dot{x} ~ | ~ J\\dot{q} = \\dot{x}, \\quad \\dot{q}_{min} \\leq \\dot{q} \\leq \\dot{q}_{max}\\}
 
     If both are provided the function will calculate
 
-    .. math:: P_{v,\dot{l}} = \{ \dot{x} ~ | ~ J\dot{q} = \dot{x}, \quad \dot{q}_{min} \leq \dot{q} \leq \dot{q}_{max}, ~~  \dot{l}_{max} \leq L\dot{q} \leq \dot{l}_{max}\}
+    .. math:: P_{v,\\dot{l}} = \\{ \\dot{x} ~ | ~ J\\dot{q} = \\dot{x}, \\quad \\dot{q}_{min} \\leq \\dot{q} \\leq \\dot{q}_{max}, ~~  \\dot{l}_{max} \\leq L\\dot{q} \\leq \\dot{l}_{max}\\}
 
 
     Based on the ``iterative_convex_hull_method`` algorithm.
@@ -331,11 +331,11 @@ def torque_to_muscle_force(N, F_min, F_max, tau, options="lp"):
 
     The quadratic programming problem is formulated as:
 
-    .. math:: F = \\text{arg}\min_F ||F||^2 \quad s.t. \quad N^TF = \\tau, \quad F_{min} \leq F \leq F_{max}
+    .. math:: F = \\text{arg}\\min_F ||F||^2 \\quad s.t. \\quad N^TF = \\tau, \\quad F_{min} \\leq F \\leq F_{max}
 
     The linear programming problem is formulated as:
     
-    .. math::  F = \\text{arg}\min_F \sum_i \\frac{1}{F_{max,i} - F_{min,i}}F_i \quad s.t. \quad N^TF = \\tau, \quad F_{min} \leq F \leq F_{max}
+    .. math::  F = \\text{arg}\\min_F \\sum_i \\frac{1}{F_{max,i} - F_{min,i}}F_i \\quad s.t. \\quad N^TF = \\tau, \\quad F_{min} \\leq F \\leq F_{max}
 
     Args:
         N: moment arm matrix
