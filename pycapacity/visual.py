@@ -4,9 +4,9 @@ Overview
 
 This is a python module helping to visualise 2d and 3d polytopes and ellipsoids. It is based on the module  ``matplotlib``.
 
-* visualising 2d and 3d `polytope <#pycapacity\.visual\.plot_polytope>`_
-* visualising 2d and 3d polytope `faces <#pycapacity\.visual\.plot_polytope_faces>`_ and `vertices  <#pycapacity\.visual\.plot_polytope_vertex>`_
-* visualising 2d and 3d `ellipsoids <#pycapacity\.visual\.plot_ellipsoid>`_
+* visualising 2d and 3d `polytope <#pycapacity\\.visual\\.plot_polytope>`_
+* visualising 2d and 3d polytope `faces <#pycapacity\\.visual\\.plot_polytope_faces>`_ and `vertices  <#pycapacity\\.visual\\.plot_polytope_vertex>`_
+* visualising 2d and 3d `ellipsoids <#pycapacity\\.visual\\.plot_ellipsoid>`_
 
 """
 

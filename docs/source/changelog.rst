@@ -10,14 +10,14 @@ If wanting to use a specific version of the library, you can install it using pi
   
   pip install pycapacity==1.2.17
 
-V3.0 (unreleased)
+V3.0  (11-2026)
 -----------------
 
 * **Polytope operations**: the Minkowski sum is computed with one convex hull of the vertex sums and returns only the vertices (it used to go through the half-plane representation and could return boundary points that are not vertices); new operators ``p + x`` / ``p - x`` (translation), ``a * p`` (scaling), ``R @ p`` (linear map), and methods ``contains``, ``volume``, ``reduce``, ``Polytope.from_points``; ``sum([p1, p2, ...])`` works
 * **Conversions** (``vertex_to_hspace``, ``hspace_to_vertex``, ``find_from_point_cloud``): one inequality per facet (the triangles of a facet used to give one inequality each), each vertex once, flat (lower dimensional) polytopes supported, clear ``ValueError`` for empty or unbounded sets; new ``algorithms.convex_hull_representations`` and ``algorithms.minkowski_sum_vertices``
 * ``hyper_plane_shift_method`` supports rank deficient matrices (e.g. the velocity polytope of a planar robot in 3D) and 1D outputs
 * ICHM (Python): fixed the facet keys (facets whose normals are permutations of each other were skipped, which could miss part of the polytope) and the 1D half-plane representation (``d`` was ``[max, -max]``)
-* Optional compiled backend ``pycapacity-cpp`` (folder ``cpp/``): HPSM, VEPOLI\ :sup:`2`, ICHM and the H->V conversion in C++, used automatically when installed (``algorithms.set_backend``), plus a general polytope projection ``pycapacity_cpp.project_polytope`` - `see the backend page <backend.html>`_
+* Optional compiled backend ``pycapacity-cpp`` (folder ``cpp/``): HPSM, VEPOLI\ :sup:`2`, ICHM and the H->V conversion in C++, used automatically when installed (``algorithms.set_backend``), plus a general polytope projection ``pycapacity_cpp.project_polytope`` - `see the C++ acceleration page <backend.html>`_
 * New examples: ``examples/scripts/polytope_operations.py``, ``backend_comparison.py``, ``general_projection.py``
 * Pinocchio examples and tutorials load the robots with ``robot_descriptions``
 * **cvxopt is now optional**: the LPs of the Python implementation (ICHM, Chebyshev ball, ``human.torque_to_muscle_force``) use HiGHS (``highspy``, new dependency, wheels for all platforms) and GLPK through ``cvxopt`` for small problems when it is installed (``pip install pycapacity[cvxopt]``); ``algorithms.set_lp_solver("glpk" | "highs" | "auto")``. ``torque_to_muscle_force(..., options="qp")`` still needs cvxopt.
@@ -31,11 +31,11 @@ V2.1.7 (02-2025)
 
 .. image:: images/mj_reachable.gif
   :height: 200
-  :alt: Alternative text
+  :alt: Reachable space of a robot in MuJoCo
 
 .. image:: images/mj_xarm7.gif
   :height: 200
-  :alt: Alternative text
+  :alt: Polytopes of an xArm7 robot in MuJoCo
 
 V2.1.6 (02-2025)
 ----------------
@@ -46,7 +46,7 @@ V2.1.6 (02-2025)
 
 .. image:: images/reachable.gif
   :height: 200
-  :alt: Alternative text
+  :alt: Reachable space of a robot
 
 V2.1.5 (02-2025)
 ----------------

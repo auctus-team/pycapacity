@@ -1,48 +1,66 @@
 # Installation
 
-All you need to do to install it is:
-```
+Install `pycapacity` with pip (tested with Python 3.10 and newer):
+```sh
 pip install pycapacity
 ```
-And include it to your python project
+and import the modules you need:
 ```python
-import pycapacity.robot 
-# and/or
-import pycapacity.human 
-# and/or
-import pycapacity.algorithms 
-# and/or
-import pycapacity.visual 
+import pycapacity.robot        # robot capacity metrics
+import pycapacity.human        # human musculoskeletal capacity metrics
+import pycapacity.algorithms   # the polytope algorithms
+import pycapacity.objects      # Polytope and Ellipsoid
+import pycapacity.visual       # matplotlib plotting
 ```
 
-Other way to install the code is by installing it directly from the git repo:
-```
+## Optional extras
+
+- `pip install pycapacity[fast]` adds the compiled backend `pycapacity-cpp`: 6 to 50 times faster polytopes, used automatically (see [C++ acceleration](backend))
+- `pip install pycapacity[cvxopt]` adds `cvxopt` (GLPK): slightly faster linear programs for small problems, and the `'qp'` option of `human.torque_to_muscle_force`
+- `pip install pycddlib pypoman` adds the reference methods: the exact `pycapacity.polyhedral` functions, used for comparisons
+
+The extras can be combined: `pip install "pycapacity[fast,cvxopt]"`.
+
+The compiled backend is distributed as pre-built wheels for Linux (x86_64, aarch64), macOS (Apple Silicon and Intel) and Windows, so no compiler is needed.
+
+## Installing from source
+
+Directly from the git repository:
+```sh
 pip install git+https://github.com/auctus-team/pycapacity.git
 ```
-
-### Installing from source
-
-In order to install the package from source clone the git repository 
+or, to modify the code, clone it and install it in editable mode:
 ```sh
 git clone https://github.com/auctus-team/pycapacity.git
-```
-and install it using 
-```sh
 cd pycapacity
 pip install -e .
 ```
-then you can import the `pycapacity` package as usual in your applications.
-
-Furthermore if installing from source you can run all the unit tests in order to verify that the installation went well
+and run the unit tests to check the installation:
 ```sh
-pytest tests/*
+pip install pytest
+pytest tests
 ```
 
-### Optional: compiled backend (C++)
+### The compiled backend from source
 
-The optional package `pycapacity-cpp` (folder `cpp/` of the repository) runs the polytope algorithms in C++ (6 to 47 times faster on the robot and human polytopes we timed) with the same API: `pycapacity` uses it automatically once it is installed. With conda, from the repository folder:
+Building `pycapacity-cpp` needs a C++17 compiler and CMake; its dependencies (Eigen, Qhull, HiGHS) are downloaded during the build if they are not found. From the repository folder:
+```sh
+pip install ./cpp
+```
+With conda, the environment file installs everything, compiler included, from conda-forge:
 ```sh
 conda env create -f cpp/environment.yml
 conda activate pycapacity
 ```
-or, with a C++ compiler and CMake available, `pip install ./cpp`. See the [compiled backend page](https://auctus-team.github.io/pycapacity/backend.html) for details and timings.
+
+## Robotics and biomechanics libraries
+
+`pycapacity` only needs numpy arrays (Jacobians, mass matrices, limits), so it works with any library that provides them. The tutorials use:
+
+- `pinocchio` and `robot_descriptions`: `pip install pin robot_descriptions`
+- `robotics-toolbox-python`: `pip install roboticstoolbox-python`
+- `mujoco`: `pip install mujoco`
+- `biorbd` (conda only): `conda install -c conda-forge biorbd`
+- `opensim` (conda only): `conda install -c opensim-org opensim`
+
+See the [tutorials](examples/index) for complete examples.

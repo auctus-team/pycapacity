@@ -25,6 +25,7 @@ dependencies:
   - python=3.9
   - bioviz
   - biorbd
+  - pyomeca<2024.1 # bioviz 2.5.2 refuses newer pyomeca
   - jupyter
   - pip 
   - pip:
@@ -41,7 +42,7 @@ You can also simply use anaconda to create a new custom environment:
 ```bash
 conda create -n pyomeca python=3 # create python 3 based environment
 conda activate pyomeca           # activate the environment 
-conda install biorbd bioviz      # install biorbd and bioviz
+conda install biorbd bioviz "pyomeca<2024.1"  # install biorbd and bioviz (bioviz 2.5.2 needs pyomeca < 2024.1)
 ```
 
 Then install `pycapacity` for the workspace analysis
@@ -182,7 +183,7 @@ while b.vtk_window.is_active:
 
 
 <div class="admonition-new-examples admonition">
-<p class="admonition-title">📢 NEW Examples!</p>
+<p class="admonition-title">More examples</p>
 <dl class="simple">
 <dt>For some more examples check out the <code class="docutils literal notranslate"><span class="pre">examples</span></code> folder of the repository.</dt><dd><ul class="simple">
 <li><p>Interactive jupyter notebooks are available in the <code class="docutils literal notranslate"><span class="pre">examples/notebooks</span></code> folder: <a class="reference external" href="https://github.com/auctus-team/pycapacity/blob/master/examples/notebooks/pyomeca.ipynb">see on Github</a></p></li>

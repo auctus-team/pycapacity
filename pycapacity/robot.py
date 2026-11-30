@@ -4,12 +4,12 @@ Overview
 
 This is a python module which implements different robot performance metrics based on polytopes and ellipsoids.
 
-* acceleration `polytope <#pycapacity\.robot\.acceleration_polytope>`_ and `ellipsoid <#pycapacity\.robot\.acceleration_ellipsoid>`_
-* velocity (manipulability) `polytope <#pycapacity\.robot\.velocity_polytope>`_ and `ellipsoid <#pycapacity\.robot\.velocity_ellipsoid>`_
-* force `polytope <#pycapacity\.robot\.force_polytope>`_ and `ellipsoid <#pycapacity\.robot\.force_ellipsoid>`_
-* force polytope `minkowski sum <#pycapacity\.robot\.force_polytope_sum>`_  and `intersection <#pycapacity\.robot\.force_polytope_intersection>`_
-* reachable space approximation `polytope <#pycapacity\.robot\.reachable_space_approximation>`_
-* reachable space `nonlinear <#pycapacity\.robot\.reachable_space_nonlinear>`_
+* acceleration `polytope <#pycapacity\\.robot\\.acceleration_polytope>`_ and `ellipsoid <#pycapacity\\.robot\\.acceleration_ellipsoid>`_
+* velocity (manipulability) `polytope <#pycapacity\\.robot\\.velocity_polytope>`_ and `ellipsoid <#pycapacity\\.robot\\.velocity_ellipsoid>`_
+* force `polytope <#pycapacity\\.robot\\.force_polytope>`_ and `ellipsoid <#pycapacity\\.robot\\.force_ellipsoid>`_
+* force polytope `minkowski sum <#pycapacity\\.robot\\.force_polytope_sum>`_  and `intersection <#pycapacity\\.robot\\.force_polytope_intersection>`_
+* reachable space approximation `polytope <#pycapacity\\.robot\\.reachable_space_approximation>`_
+* reachable space `nonlinear <#pycapacity\\.robot\\.reachable_space_nonlinear>`_
 
 """
 
@@ -40,11 +40,11 @@ def velocity_ellipsoid(J, dq_max):
     """
     Velocity manipulability ellipsoid calculation
 
-    .. math:: E_f = \{\dot{x}~ |~ J\dot{q} = \dot{x},\quad ||W^{-1}\dot{q}|| \leq 1\}
+    .. math:: E_f = \\{\\dot{x}~ |~ J\\dot{q} = \\dot{x},\\quad ||W^{-1}\\dot{q}|| \\leq 1\\}
 
     where
 
-    .. math:: W=diag(\dot{q}_{max})
+    .. math:: W=diag(\\dot{q}_{max})
 
     Args:
         J: position jacobian
@@ -70,7 +70,7 @@ def acceleration_ellipsoid(J, M, t_max):
     """
     Acceleration ellipsoid calculation (dynamic manipulability ellipsoid)
    
-    .. math:: E_a = \{\ddot{x}~ |~ \ddot{x} = JM^{-1}\\tau,\quad ||W^{-1}{\\tau}|| \leq 1\}
+    .. math:: E_a = \\{\\ddot{x}~ |~ \\ddot{x} = JM^{-1}\\tau,\\quad ||W^{-1}{\\tau}|| \\leq 1\\}
 
     where
 
@@ -100,7 +100,7 @@ def force_ellipsoid(J, t_max):
     """
     Force manipulability ellipsoid calculation
 
-    .. math:: E_f = \{f~ |~ \\tau  = J^Tf,\quad ||W^{-1}\\tau|| \leq 1\}
+    .. math:: E_f = \\{f~ |~ \\tau  = J^Tf,\\quad ||W^{-1}\\tau|| \\leq 1\\}
 
     where
 
@@ -130,7 +130,7 @@ def force_polytope_intersection(Jacobian1, Jacobian2, t1_max, t1_min, t2_max, t2
     Force polytope representing the intersection of the capacities of the two robots in certain configurations.
 
 
-    .. math:: P_f = \{f~ | ~ f_1\! =\! f_2\! =\! f, ~~ \\tau_1  = J_1^Tf_1, ~~ \\tau_2  = J_2^Tf_2, ~~ {t}_{1,min} \leq \\tau_1 \leq {\\tau}_{1,max},~~~ {\\tau}_{2,min} \leq \\tau_1 \leq {\\tau}_{2,max}\}
+    .. math:: P_f = \\{f~ | ~ f_1\\! =\\! f_2\\! =\\! f, ~~ \\tau_1  = J_1^Tf_1, ~~ \\tau_2  = J_2^Tf_2, ~~ {t}_{1,min} \\leq \\tau_1 \\leq {\\tau}_{1,max},~~~ {\\tau}_{2,min} \\leq \\tau_1 \\leq {\\tau}_{2,max}\\}
 
 
     Based on the ``vertex_enumeration_vepoli2`` algorithm.
@@ -166,7 +166,7 @@ def force_polytope_sum(Jacobian1, Jacobian2, t1_max, t1_min, t2_max, t2_min, t1_
     Force polytope representing the minkowski sum of the capacities of the two robots in certain configurations.
     With ordered vertices into the faces.
 
-    .. math:: P_f = \{f~ | ~ f\! =\! f_1\! +\! f_2, ~~ \\tau_1  = J_1^Tf_1, ~~ \\tau_2  = J_2^Tf_2, ~~ {\\tau}_{1,min} \leq \\tau_1 \leq {\\tau}_{1,max},~~~ {\\tau}_{2,min} \leq \\tau_1 \leq {\\tau}_{2,max}\}
+    .. math:: P_f = \\{f~ | ~ f\\! =\\! f_1\\! +\\! f_2, ~~ \\tau_1  = J_1^Tf_1, ~~ \\tau_2  = J_2^Tf_2, ~~ {\\tau}_{1,min} \\leq \\tau_1 \\leq {\\tau}_{1,max},~~~ {\\tau}_{2,min} \\leq \\tau_1 \\leq {\\tau}_{2,max}\\}
 
     Based on the ``vertex_enumeration_vepoli2`` algorithm.
 
@@ -213,7 +213,7 @@ def force_polytope(Jacobian, t_max, t_min, t_bias = None, options = None):
     """
     Force polytope representing the capacities of the two robots in a certain configuration
 
-    .. math:: P_f = \{f~ |~ \\tau  = J^Tf,\quad {\\tau}_{min} \leq \\tau \leq {\\tau}_{max}\}
+    .. math:: P_f = \\{f~ |~ \\tau  = J^Tf,\\quad {\\tau}_{min} \\leq \\tau \\leq {\\tau}_{max}\\}
 
     Based on the ``vertex_enumeration_vepoli2`` algorithm.
 
@@ -248,7 +248,7 @@ def velocity_polytope(Jacobian, dq_max, dq_min, options = None):
     """
     Velocity polytope calculating function
 
-    .. math:: P_f = \{\dot{x}~ |~ J\dot{q} = \dot{x},\quad {\dot{q}}_{min} \leq \dot{q} \leq {\dot{q}}_{max}\}
+    .. math:: P_f = \\{\\dot{x}~ |~ J\\dot{q} = \\dot{x},\\quad {\\dot{q}}_{min} \\leq \\dot{q} \\leq {\\dot{q}}_{max}\\}
 
     Based on the ``hyper_plane_shifting_method`` algorithm.
 
@@ -279,7 +279,7 @@ def acceleration_polytope(J, M, t_max, t_min, t_bias= None, options = None):
     """
     Acceleration polytope calculating function
 
-    .. math:: P_a = \{\ddot{x}~ |~ \ddot{x} = JM^{-1}\\tau,\quad {\\tau}_{min} \leq \\tau \leq {\\tau}_{max}\} 
+    .. math:: P_a = \\{\\ddot{x}~ |~ \\ddot{x} = JM^{-1}\\tau,\\quad {\\tau}_{min} \\leq \\tau \\leq {\\tau}_{max}\\} 
 
     Based on the ``hyper_plane_shifting_method`` algorithm.
 
@@ -320,14 +320,14 @@ def reachable_space_approximation( M, J, q0, horizon, t_max,t_min, t_bias= None,
     Reachable space aproximation function based on convex polytopes. For a given time horizon, it calculates the reachable space of the robot.
     It evaluates the polytope of a form:
     
-    .. math:: P_x = \{\Delta x~ |~ \Delta{x} = JM^{-1}\\tau \Delta t_{h}^2/2,
-    .. math:: {\\tau}_{min} - \\tau_{bias} \leq \\tau \leq {\\tau}_{max} - \\tau_{bias}
-    .. math::  \dot{q}_{min} \leq M^{-1}\\tau \Delta t_{h}  \leq \dot{q}_{max}
-    .. math::  {q}_{min} \leq M^{-1}\\tau \Delta t_{h}^2/2  \leq {q}_{max} 
-    .. math::  A_x \Delta{x} \leq b_x - A_x x_0\}
+    .. math:: P_x = \\{\\Delta x~ |~ \\Delta{x} = JM^{-1}\\tau \\Delta t_{h}^2/2,
+    .. math:: {\\tau}_{min} - \\tau_{bias} \\leq \\tau \\leq {\\tau}_{max} - \\tau_{bias}
+    .. math::  \\dot{q}_{min} \\leq M^{-1}\\tau \\Delta t_{h}  \\leq \\dot{q}_{max}
+    .. math::  {q}_{min} \\leq M^{-1}\\tau \\Delta t_{h}^2/2  \\leq {q}_{max} 
+    .. math::  A_x \\Delta{x} \\leq b_x - A_x x_0\\}
 
     where :math:`\\tau_{bias}` is the bias joint torques due to the gravity, robot dynamics and maybe some already appiled forces which is optional.
-    and :math:`\Delta t_{h}` is the time horizon. If limits on joint velocity :math:`\dot{q}_{min}` and :math:`\dot{q}_{max}` or joint postion limits :math:`{q}_{min}` and :math:`{q}_{max}` are not given, the function calculates the ploytope  without them.
+    and :math:`\\Delta t_{h}` is the time horizon. If limits on joint velocity :math:`\\dot{q}_{min}` and :math:`\\dot{q}_{max}` or joint postion limits :math:`{q}_{min}` and :math:`{q}_{max}` are not given, the function calculates the ploytope  without them.
     `A_x` and `b_x` are additional inequality covex constraints in the Cartesian position space. `x0` is the initial Cartesian position corresponding to the initial joint position `q0`.
 
     Based on the ``iterative_convex_hull`` algorithm.
@@ -470,8 +470,6 @@ def reachable_space_approximation( M, J, q0, horizon, t_max,t_min, t_bias= None,
     poly.torque_vertices = t_vert
     return poly
 
-import numpy.matlib
-
 
 # conditionally implement a funciton (if CGAL is installed)
 if CGAL_INSTALLED:
@@ -525,8 +523,8 @@ def reachable_space_cube_sampling(forward_func, q0, time_horizon, q_max, q_min, 
     
     If you are interested in the complete workspace of the robot, you can set a large time horizon (>1 second)
     
-    .. math:: C_x = \{ x~ |~ x = f_{fk}(q_0 + \dot{q}\Delta t), 
-    .. math::  \dot{q}_{min} \leq \dot{q}  \leq \dot{q}_{max},\quad {q}_{min} \leq q_0 + \dot{q}\Delta t  \leq {q}_{max} \}
+    .. math:: C_x = \\{ x~ |~ x = f_{fk}(q_0 + \\dot{q}\\Delta t), 
+    .. math::  \\dot{q}_{min} \\leq \\dot{q}  \\leq \\dot{q}_{max},\\quad {q}_{min} \\leq q_0 + \\dot{q}\\Delta t  \\leq {q}_{max} \\}
 
     The parameters of the algorithm are set using the options dictionary. The following options are available:
     
@@ -569,12 +567,12 @@ def reachable_space_cube_sampling(forward_func, q0, time_horizon, q_max, q_min, 
     n_dof = n_steps*n
     dt = delta_t/n_steps
     
-    dq_ub = np.matlib.repmat(np.minimum(dq_max,(q_max.flatten()-q0)/dt), n_steps,1).flatten()
-    dq_lb = np.matlib.repmat(np.maximum(dq_min,(q_min.flatten()-q0)/dt), n_steps,1).flatten()
+    dq_ub = np.tile(np.minimum(dq_max,(q_max.flatten()-q0)/dt), (n_steps,1)).flatten()
+    dq_lb = np.tile(np.maximum(dq_min,(q_min.flatten()-q0)/dt), (n_steps,1)).flatten()
 
     Dq_ub = np.diag(dq_ub)
     Dq_lb = np.diag(dq_lb)
-    sum_steps = np.matlib.repmat(np.eye(n), n_steps,1)
+    sum_steps = np.tile(np.eye(n), (n_steps,1))
 
     combs = list(itertools.combinations(range(n_dof), n_combs) )
     perm_set = list(itertools.product([1, 0], repeat=n_dof-n_combs) )
@@ -596,10 +594,10 @@ def reachable_space_cube_sampling(forward_func, q0, time_horizon, q_max, q_min, 
         dq_i = np.zeros((n_dof,n_ps))
         dq_i[ind,:] = ps
 
-        DQ_i = np.matlib.repmat(dq_i.T, n_rng,1).T
+        DQ_i = np.tile(dq_i.T, (n_rng,1)).T
         DQ_i[ind,:] = DQ_i[ind,:]*Dq_ub[ind_i,ind_i] + (1-DQ_i[ind,:])*Dq_lb[ind_i,ind_i] 
         mat = np.diag([dq_ub[c_i]-dq_lb[c_i] for c_i in c ])@mat_rng + np.array([dq_lb[c_i] for c_i in c ])[:,None]
-        DQ_i[c,:] = np.matlib.repeat(mat,n_ps,1)
+        DQ_i[c,:] = np.repeat(mat,n_ps,1)
         dq_curve_v = stack(dq_curve_v,DQ_i.T)
 
     dq_curve_v= np.unique(dq_curve_v,axis=0)

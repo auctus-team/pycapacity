@@ -1,5 +1,5 @@
-pycapacity.human module
-=======================
+pycapacity.human
+================
 
 .. automodule:: pycapacity.human
     :members:

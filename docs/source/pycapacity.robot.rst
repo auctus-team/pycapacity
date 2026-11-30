@@ -1,5 +1,5 @@
-pycapacity.robot module
-=======================
+pycapacity.robot
+================
 
 .. automodule:: pycapacity.robot
     :members:

@@ -1,7 +1,7 @@
-Compiled backend (``pycapacity-cpp``)
-=====================================
+C++ acceleration
+================
 
-The optional package ``pycapacity-cpp`` (in the ``cpp/`` folder of the repository) provides C++ implementations of the polytope algorithms of ``pycapacity``:
+``pycapacity`` is written in Python and needs nothing else. The optional package ``pycapacity-cpp`` makes the same functions 6 to 50 times faster. It is in the ``cpp/`` folder of the repository and provides C++ implementations of the polytope algorithms of ``pycapacity``:
 
 * ``hyper_plane_shift_method`` (HPSM): velocity and acceleration polytopes (robot and human)
 * ``vertex_enumeration_vepoli2``: robot force polytopes
@@ -21,99 +21,30 @@ or set the environment variable ``PYCAPACITY_BACKEND=python`` before importing `
 Installation
 ------------
 
-**conda (recommended)**, from the ``pycapacity`` folder:
-
 .. code-block:: shell
 
-    conda env create -f cpp/environment.yml
-    conda activate pycapacity
+    pip install pycapacity[fast]
 
-This creates an environment with ``pycapacity``, the compiled backend and their dependencies (all from conda-forge, compiler included). In an existing conda environment:
+Pre-built wheels are available for Linux, macOS and Windows; see :doc:`install` for building it from source or with conda.
 
-.. code-block:: shell
+Linear programs of the Python implementation
+--------------------------------------------
 
-    conda install -c conda-forge cxx-compiler cmake ninja eigen qhull highs pybind11 scikit-build-core
-    pip install ./cpp
+Without ``pycapacity-cpp``, the ICHM and the other functions that solve linear programs use HiGHS (``highspy``, installed with ``pycapacity``), or GLPK when ``cvxopt`` is installed (``pip install pycapacity[cvxopt]``) and the problem is small (up to 64 variables), where it is faster. The choice can be forced:
 
-**pip only**: a C++17 compiler and CMake are needed. Eigen and Qhull are downloaded during the build if they are not found; HiGHS is optional.
+.. code-block:: python
 
-.. code-block:: shell
+    import pycapacity.algorithms as algos
+    algos.set_lp_solver("highs")   # or "glpk", "auto" (default)
 
-    pip install ./cpp
+or with the environment variable ``PYCAPACITY_LP_SOLVER``.
 
 Timings
 -------
 
-Whole ``pycapacity`` calls (including the conversion between representations each function does), mean over random configurations, one thread of an Intel i7-12850HX, Python 3.11. Run ``examples/scripts/backend_comparison.py`` for a quick check on your machine.
+On whole ``pycapacity`` calls, the C++ implementation is 6 to 50 times faster than the Python one: from 6 to 7 times for the robot velocity and acceleration polytopes (HPSM) to about 50 times for the robot force polytope (VEPOLI\ :sup:`2`), and 25 to 30 times for the human force and velocity polytopes (ICHM). The measured times of every metric, with both implementations, are in the tables of :doc:`algorithms`; the comparison with other methods (Qhull, DDM, Bretl and Lall) is in :doc:`comparison`.
 
-**Franka Emika Panda** (pinocchio, 200 configurations within the joint limits, torque and velocity limits from the URDF)
-
-.. list-table::
-   :header-rows: 1
-
-   * - polytope
-     - method
-     - Python
-     - C++
-     - vertices
-   * - velocity
-     - HPSM
-     - 1.52 ms
-     - 0.21 ms
-     - 30
-   * - acceleration
-     - HPSM
-     - 1.95 ms
-     - 0.34 ms
-     - 44
-   * - force (with gravity)
-     - VEPOLI\ :sup:`2`
-     - 1.61 ms
-     - 0.034 ms
-     - 12
-   * - reachable space in 0.2 s
-     - ICHM, 1 mm
-     - 4.2 ms
-     - 0.71 ms
-     - 30-38
-
-**MOBL-ARMS upper limb, 7 joints, 50 muscles** (biorbd, 50 configurations in the model's joint ranges)
-
-.. list-table::
-   :header-rows: 1
-
-   * - polytope
-     - method
-     - Python
-     - C++
-     - vertices
-   * - force (with gravity)
-     - ICHM, 10 N
-     - 38.7 ms
-     - 1.34 ms
-     - 42-44
-   * - force (with gravity)
-     - ICHM, 1 N
-     - 130 ms
-     - 4.1 ms
-     - 138-164
-   * - acceleration
-     - HPSM
-     - 119 ms
-     - 12.3 ms
-     - 2064
-   * - velocity
-     - ICHM, 10 mm/s
-     - 270 ms
-     - 6.4 ms
-     - 151-207
-   * - velocity
-     - ICHM, 1 mm/s
-     - 330 ms
-     - 8.3 ms
-     - 206-283
-
-The C++ ICHM returns only the vertices of the final hull, the Python one every point it found, hence the different vertex counts.
+Run ``examples/scripts/backend_comparison.py`` for a quick check on your machine.
 
 Why the ICHM is fast
 --------------------
@@ -136,8 +67,3 @@ in any output dimension, with the same arguments and result as ``pypoman.project
     vertices, H, h, info = pc.project_polytope((E, f), (A, b), (C, d), tol=1e-6, return_info=True)
 
 Inequality rows with a single nonzero are used as variable bounds; with up to 200 other constraint rows the LPs use the dense simplex, beyond that HiGHS. See ``examples/scripts/general_projection.py``.
-
-Using the library from C++
---------------------------
-
-``cpp/include/pycapacity_cpp/polycap.hpp`` declares the functions (Eigen inputs and outputs); the CMake target ``polycap`` is a static library.
