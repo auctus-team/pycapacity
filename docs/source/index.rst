@@ -3,7 +3,7 @@ An efficient task-space capacity calculation package for robotics and biomechani
 
 .. Note::
 
-  📢 ``pycapacity`` **v3.0** is out: polytope operations, exact conversions between representations and an optional compiled backend - `see what's new <changelog.html>`_
+  ``pycapacity`` **v3.0** is out: polytope operations, exact conversions between representations and an optional compiled backend - `see what's new <changelog.html>`_
 
 .. image:: https://img.shields.io/pypi/v/pycapacity
 
@@ -64,28 +64,28 @@ See the :doc:`changelog` for the details and for upgrading from v2.
    :maxdepth: 1
    :caption: Getting started
 
-   📐 Capacity metrics <README>
-   🚀 Installation <install>
+   Capacity metrics <README>
+   Installation <install>
 
 .. toctree::
    :maxdepth: 1
    :caption: User guide
 
-   🔷 Working with polytopes <polytopes>
-   🌟 Polytope algorithms <algorithms>
-   ⚡ Performance and compiled backend <backend>
+   Working with polytopes <polytopes>
+   Polytope algorithms <algorithms>
+   Performance and compiled backend <backend>
 
 .. toctree::
    :maxdepth: 2
    :caption: Tutorials
 
-   🎓 Tutorials and examples <examples/index>
+   Tutorials and examples <examples/index>
 
 .. toctree::
    :maxdepth: 1
    :caption: Reference
 
-   📄 API documentation <pycapacity>
-   📑 Changelog <changelog>
-   ✍️ Citing <citing>
-   📝 Contributing and issues <contirbuting>
+   API documentation <pycapacity>
+   Changelog <changelog>
+   Citing <citing>
+   Contributing and issues <contirbuting>

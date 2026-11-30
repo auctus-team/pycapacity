@@ -6,7 +6,7 @@ Simply change the number of dof torque limits and see how the calculation time a
 
 
 <div class="admonition-new-examples admonition">
-<p class="admonition-title">📢 NEW Examples!</p>
+<p class="admonition-title">More examples</p>
 <dl class="simple">
 <dt>For some more examples check out the <code class="docutils literal notranslate"><span class="pre">examples</span></code> folder of the repository.</dt><dd><ul class="simple">
 <li><p>Interactive jupyter notebooks are available in the <code class="docutils literal notranslate"><span class="pre">examples/notebooks</span></code> folder: <a class="reference external" href="https://github.com/auctus-team/pycapacity/blob/master/examples/notebooks/demo_simple.ipynb">see on Github</a></p></li>
