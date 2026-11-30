@@ -16,19 +16,23 @@ An efficient task-space capacity calculation package for robotics and biomechani
 |
 
 .. image:: https://raw.githubusercontent.com/auctus-team/pycapacity/master/images/comparison.gif
-  :height: 200
+  :height: 200px
+  :width: 200px
   :alt: Robot force polytopes
 
 .. image:: https://raw.githubusercontent.com/auctus-team/pycapacity/refs/heads/master/images/human_poly.gif
-  :height: 200
+  :height: 200px
+  :width: 200px
   :alt: Human force polytope
 
 .. image:: images/output2.gif
-  :height: 200
+  :height: 200px
+  :width: 200px
   :alt: Polytopes in a robot simulation
 
 .. image:: images/reachable.gif
-  :height: 200
+  :height: 200px
+  :width: 200px
   :alt: Reachable space of a robot
 
 What is ``pycapacity``?
@@ -73,6 +77,7 @@ See the :doc:`changelog` for the details and for upgrading from v2.
 
    Working with polytopes <polytopes>
    Polytope algorithms <algorithms>
+   Comparison with other methods <comparison>
    Performance and compiled backend <backend>
 
 .. toctree::

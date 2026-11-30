@@ -7,7 +7,7 @@ There are three methods implemented in this paper to resolve all the polytope ca
 * Iterative convex hull method (ICHM)
 * Vertex enumeration (VEPOLI\ :sup:`2`)
 
-All of the methods are implemented in the module ``pycapacity.algorithms`` and can be used as standalone functions, see :doc:`pycapacity.algorithms`. All of them also have a C++ implementation in the optional compiled backend, see :doc:`backend`.
+All of the methods are implemented in the module ``pycapacity.algorithms`` and can be used as standalone functions, see :doc:`pycapacity.algorithms`. All of them also have a C++ implementation in the optional compiled backend, see :doc:`backend`. The page :doc:`comparison` compares them with the usual alternatives (Qhull, DDM, Bretl and Lall).
 
 Hyper-plane shifting method (HPSM)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
