@@ -3,12 +3,75 @@ Capacity metrics
 
 This package implements polytope and ellipsoid based physical ability metrics for robotic manipulators and human musculoskeletal models.
 
+All the metrics at a glance
+---------------------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 22 30 28 20
+
+   * - Metric
+     - Robot (``pycapacity.robot``)
+     - Human (``pycapacity.human``)
+     - Algorithm
+   * - Velocity ellipsoid
+     - :func:`robot.velocity_ellipsoid <pycapacity.robot.velocity_ellipsoid>`
+     - :func:`human.velocity_ellipsoid <pycapacity.human.velocity_ellipsoid>`
+     - SVD
+   * - Acceleration ellipsoid
+     - :func:`robot.acceleration_ellipsoid <pycapacity.robot.acceleration_ellipsoid>`
+     - :func:`human.acceleration_ellipsoid <pycapacity.human.acceleration_ellipsoid>`
+     - SVD
+   * - Force ellipsoid
+     - :func:`robot.force_ellipsoid <pycapacity.robot.force_ellipsoid>`
+     - :func:`human.force_ellipsoid <pycapacity.human.force_ellipsoid>`
+     - SVD
+   * - Velocity polytope
+     - :func:`robot.velocity_polytope <pycapacity.robot.velocity_polytope>`
+     - :func:`human.velocity_polytope <pycapacity.human.velocity_polytope>`
+     - HPSM (robot), ICHM (human)
+   * - Acceleration polytope
+     - :func:`robot.acceleration_polytope <pycapacity.robot.acceleration_polytope>`
+     - :func:`human.acceleration_polytope <pycapacity.human.acceleration_polytope>`
+     - HPSM (or ICHM for the human)
+   * - Force polytope
+     - :func:`robot.force_polytope <pycapacity.robot.force_polytope>`
+     - :func:`human.force_polytope <pycapacity.human.force_polytope>`
+     - VEPOLI\ :sup:`2` (robot), ICHM (human)
+   * - Force polytope sum
+     - :func:`robot.force_polytope_sum <pycapacity.robot.force_polytope_sum>`
+     - -
+     - VEPOLI\ :sup:`2` + convex hull
+   * - Force polytope intersection
+     - :func:`robot.force_polytope_intersection <pycapacity.robot.force_polytope_intersection>`
+     - -
+     - VEPOLI\ :sup:`2`
+   * - Reachable space (convex approximation)
+     - :func:`robot.reachable_space_approximation <pycapacity.robot.reachable_space_approximation>`
+     - -
+     - ICHM
+   * - Reachable space (non-convex)
+     - :func:`robot.reachable_space_nonlinear <pycapacity.robot.reachable_space_nonlinear>` (:func:`robot.reachable_space_cube_sampling <pycapacity.robot.reachable_space_cube_sampling>`, :func:`robot.reachable_space_ray_steering <pycapacity.robot.reachable_space_ray_steering>`)
+     - -
+     - sampling + convex hull or alpha shape
+   * - Joint torque polytope
+     - -
+     - :func:`human.joint_torques_polytope <pycapacity.human.joint_torques_polytope>`
+     - HPSM
+   * - Muscle forces for given joint torques
+     - -
+     - :func:`human.torque_to_muscle_force <pycapacity.human.torque_to_muscle_force>`
+     - LP or QP
+
+Every polytope function returns a :class:`~pycapacity.objects.Polytope` (see :doc:`polytopes`) and every ellipsoid function an :class:`~pycapacity.objects.Ellipsoid`. The algorithms are described in :doc:`algorithms`. The formulas of each metric are given below.
+
+
 
 Robotic manipulator capacity metrics
 ------------------------------------
 
 .. image:: https://raw.githubusercontent.com/auctus-team/pycapacity/master/images/robot.png
-  :height: 250
+  :height: 250px
   :alt: Alternative text
 
 For the robotic manipulators the package integrates several velocity, force and acceleration capacity calculation functions based on ellipsoids:
@@ -67,7 +130,7 @@ Human musculoskeletal models capacity metrics
 ---------------------------------------------
 
 .. image:: https://raw.githubusercontent.com/auctus-team/pycapacity/master/images/force.png
-  :height: 250
+  :height: 250px
   :alt: Alternative text
 
 
