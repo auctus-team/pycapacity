@@ -10,7 +10,7 @@ If wanting to use a specific version of the library, you can install it using pi
   
   pip install pycapacity==1.2.17
 
-V3.0 (unreleased)
+V3.0  (11-2026)
 -----------------
 
 * **Polytope operations**: the Minkowski sum is computed with one convex hull of the vertex sums and returns only the vertices (it used to go through the half-plane representation and could return boundary points that are not vertices); new operators ``p + x`` / ``p - x`` (translation), ``a * p`` (scaling), ``R @ p`` (linear map), and methods ``contains``, ``volume``, ``reduce``, ``Polytope.from_points``; ``sum([p1, p2, ...])`` works
