@@ -1,0 +1,537 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>pycapacity.objects &mdash; pycapacity v3.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/my_theme.css?v=a73968dd" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=02ca2d8c"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            pycapacity
+          </a>
+<div class="wy-side-nav-search"  style="margin-bottom: 0px;">
+  <a href="https://github.com/auctus-team/pycapacity" class="icon icon-github" style="margin-bottom: 0px;"> View on Github</a>
+</div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../README.html">Capacity metrics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../install.html">Installation</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">User guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../polytopes.html">Working with polytopes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../algorithms.html">Polytope algorithms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../comparison.html">Comparison with other methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../backend.html">C++ acceleration</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/robots.html">Robots</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/human.html">Human musculoskeletal models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/polytopes.html">Polytopes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/control.html">Polytopes as constraints in control</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../pycapacity.html">API documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../changelog.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../citing.html">Citing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../contirbuting.html">Contributing and issues</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">pycapacity</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">pycapacity.objects</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for pycapacity.objects</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""</span>
+<span class="sd">Overview</span>
+<span class="sd">---------</span>
+
+<span class="sd">There two  genertic classes implemented in this module:</span>
+
+<span class="sd">* `Polytope &lt;#pycapacity\\.objects\\.Polytope&gt;`_: A generic class representing a polytope with different representations (vertex, half-plane, face)</span>
+<span class="sd">* `Ellipsoid &lt;#pycapacity\\.objects\\.Ellipsoid&gt;`_: A generic class representing an ellipsoid with a list of radii and rotation matrix</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">pycapacity.algorithms</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pycapacity.algorithms</span><span class="w"> </span><span class="kn">import</span> <span class="n">_affine_hull</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pycapacity.algorithms</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">algorithms</span>
+
+<div class="viewcode-block" id="Polytope">
+<a class="viewcode-back" href="../../pycapacity.polytope.html#pycapacity.objects.Polytope">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Polytope</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    A generic class representing a polytope with different representations (vertex, half-plane, face)</span>
+
+<span class="sd">    Vertex representation is a list of vertices of the polytope</span>
+
+<span class="sd">    .. math::</span>
+<span class="sd">        \\mathcal{V}\\!-\\!rep = \\{x_{v1},~ x_{v2},~ \\ldots, ~x_{vn} \\}</span>
+
+<span class="sd">    Half-plane representation is a list of inequalities defining the polytope</span>
+
+<span class="sd">    .. math::</span>
+<span class="sd">        \\mathcal{H}\\!-\\!rep = \\{x \\in \\mathbb{R}^n | Hx \\leq d \\}</span>
+
+<span class="sd">    Face representation is a list of triangles forming faces of the polytope, each triangle is represented as a list of three vertices</span>
+
+<span class="sd">    .. math::</span>
+<span class="sd">        \\mathcal{F}\\!-\\!rep = \\{ [x_{v1},~ x_{v2}, ~x_{v3}],  ~ \\ldots , ~[x_{vi},~ x_{vj}, ~x_{vk}], \\ldots \\}</span>
+
+
+<span class="sd">    :ivar vertices: vertex representation of the polytope</span>
+<span class="sd">    :ivar H: half-plane representation of the polytope Hx&lt;d - matrix H</span>
+<span class="sd">    :ivar d: half-plane representation of the polytope Hx&lt;d- vector d</span>
+<span class="sd">    :ivar faces: face representation of the polytope - faces are represented as a list of triangulated vertices</span>
+<span class="sd">    :ivar face_indices: face representation of the polytope - faces are represented as a list of indices of vertices</span>
+
+
+<span class="sd">    Polytope object implements the following operators:</span>
+
+<span class="sd">    - ``+`` : minkowski sum of two polytopes (``p1 + p2``) or translation by a vector (``p + x``)</span>
+<span class="sd">    - ``-`` : translation by a vector (``p - x``)</span>
+<span class="sd">    - ``*`` : scaling by a scalar (``2 * p``)</span>
+<span class="sd">    - ``@`` : linear image of the polytope by a matrix (``R @ p``)</span>
+<span class="sd">    - ``&amp;`` : intersection of two polytopes</span>
+
+<span class="sd">    and the methods ``contains(points)``, ``volume()``, ``reduce()`` (minimal representations),</span>
+<span class="sd">    ``chebyshev_ball()`` and ``Polytope.from_points(points)`` (convex hull of a point cloud).</span>
+
+<span class="sd">    Examples:</span>
+<span class="sd">        &gt;&gt;&gt; from pycapacity.objects import *</span>
+<span class="sd">        &gt;&gt;&gt; import numpy as np</span>
+<span class="sd">        &gt;&gt;&gt; # create a polytope object</span>
+<span class="sd">        &gt;&gt;&gt; p = Polytope(vertices=np.random.rand(3,10))</span>
+<span class="sd">        &gt;&gt;&gt; # find half-plane representation of the polytope</span>
+<span class="sd">        &gt;&gt;&gt; p.find_halfplanes()</span>
+<span class="sd">        &gt;&gt;&gt; # find face representation of the polytope</span>
+<span class="sd">        &gt;&gt;&gt; p.find_faces()</span>
+<span class="sd">        &gt;&gt;&gt; # find vertex representation of the polytope</span>
+<span class="sd">        &gt;&gt;&gt; p.find_vertices()</span>
+<span class="sd">        &gt;&gt;&gt; # create another polytope object</span>
+<span class="sd">        &gt;&gt;&gt; p1 = Polytope(vertices=np.random.rand(3,10))</span>
+<span class="sd">        &gt;&gt;&gt; # minkowski sum of two polytopes</span>
+<span class="sd">        &gt;&gt;&gt; p_sum = p + p1</span>
+<span class="sd">        &gt;&gt;&gt; # intersection of two polytopes</span>
+<span class="sd">        &gt;&gt;&gt; p_int = p &amp; p1</span>
+
+
+<span class="sd">    Additionally for robot's force polytopes will have additional attributes:</span>
+<span class="sd">    </span>
+<span class="sd">    - **torque_vertices**: (if applicable) joint torques corresponding to the vertices of the polytope</span>
+
+<span class="sd">    Additionally for human's force polytopes will have additional attributes:</span>
+
+<span class="sd">    - **torque_vertices**: (if applicable) joint torques corresponding to the vertices of the polytope</span>
+<span class="sd">    - **muscle_forces_vertices**: (if applicable) muscle forces corresponding to the vertices of the polytope</span>
+
+<span class="sd">    Human's velocity polytopes will have additional attributes:</span>
+
+<span class="sd">    - **dq_vertices**: (if applicable) joint velocities corresponding to the vertices of the polytope</span>
+<span class="sd">    - **dl_vert**: (if applicable) muscle elongation velocities corresponding to the vertices of the polytope</span>
+<span class="sd">    """</span>
+    
+    <span class="c1"># numpy arrays defer to the operators of the polytope (R @ p, a * p)</span>
+    <span class="n">__array_ufunc__</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">vertices</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">faces</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">face_indices</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">H</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">d</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        A constructor of the polytope object</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            vertices (np.array): vertices of the polytope (optional)</span>
+<span class="sd">            faces (list): list of triangulated faces of the polytope (optional)</span>
+<span class="sd">            face_indices (list): list of indices of vertices of the polytope (optional)</span>
+<span class="sd">            H (np.array): half-plane representation of the polytope Hx&lt;d - matrix H (optional)</span>
+<span class="sd">            d (np.array): half-plane representation of the polytope Hx&lt;d- vector d (optional)</span>
+
+<span class="sd">        """</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">vertices</span> <span class="o">=</span> <span class="n">vertices</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">faces</span> <span class="o">=</span> <span class="n">faces</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">face_indices</span> <span class="o">=</span> <span class="n">face_indices</span>
+        <span class="k">if</span> <span class="n">H</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">d</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">H</span> <span class="o">=</span> <span class="n">H</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">d</span> <span class="o">=</span> <span class="n">d</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">H</span> <span class="o">=</span> <span class="kc">None</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">d</span> <span class="o">=</span> <span class="kc">None</span>
+    
+<div class="viewcode-block" id="Polytope.find_vertices">
+<a class="viewcode-back" href="../../pycapacity.polytope.html#pycapacity.objects.Polytope.find_vertices">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">find_vertices</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        A function calculating the vertex representation of the polytope from the half-plane representation</span>
+
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">H</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">d</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="c1"># finding vertices of the polytope from the half-plane representation</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">vertices</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">face_indices</span> <span class="o">=</span> <span class="n">hspace_to_vertex</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">H</span><span class="p">,</span><span class="bp">self</span><span class="o">.</span><span class="n">d</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"No half-plane representation of the polytope is available"</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="Polytope.find_halfplanes">
+<a class="viewcode-back" href="../../pycapacity.polytope.html#pycapacity.objects.Polytope.find_halfplanes">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">find_halfplanes</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        A function calculating the half-plane representation of the polytope from the vertex representation</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">vertices</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">H</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">d</span> <span class="o">=</span> <span class="n">vertex_to_hspace</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">vertices</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"No vertex representation of the polytope is available"</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="Polytope.find_faces">
+<a class="viewcode-back" href="../../pycapacity.polytope.html#pycapacity.objects.Polytope.find_faces">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">find_faces</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        A function calculating the face representation of the polytope from the vertex representation</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">vertices</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"No vertex representation of the polytope is available - calculating it"</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">find_vertices</span><span class="p">()</span>
+            
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">face_indices</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">faces</span> <span class="o">=</span> <span class="n">face_index_to_vertex</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">vertices</span><span class="p">,</span><span class="bp">self</span><span class="o">.</span><span class="n">face_indices</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">face_indices</span> <span class="o">=</span> <span class="n">vertex_to_faces</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">vertices</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">faces</span> <span class="o">=</span> <span class="n">face_index_to_vertex</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">vertices</span><span class="p">,</span><span class="bp">self</span><span class="o">.</span><span class="n">face_indices</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="Polytope.find_from_point_cloud">
+<a class="viewcode-back" href="../../pycapacity.polytope.html#pycapacity.objects.Polytope.find_from_point_cloud">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">find_from_point_cloud</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">points</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        A function updating the polytope object from a point cloud it calculates the vertex and half-plane representation of the polytope. </span>
+<span class="sd">        </span>
+<span class="sd">        Note:</span>
+<span class="sd">            The polytope will be constructed as a convex hull of the point cloud. One convex hull is computed:</span>
+<span class="sd">            the vertices are the extreme points of the cloud, the half-plane representation has one</span>
+<span class="sd">            inequality per facet and the faces are triangulated (see :func:`pycapacity.algorithms.convex_hull_representations`).</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            points (np.array): an array of points forming a point cloud </span>
+<span class="sd">        """</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">vertices</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">H</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">d</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">face_indices</span> <span class="o">=</span> <span class="n">convex_hull_representations</span><span class="p">(</span><span class="n">points</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">faces</span> <span class="o">=</span> <span class="kc">None</span></div>
+
+
+<div class="viewcode-block" id="Polytope.from_points">
+<a class="viewcode-back" href="../../pycapacity.polytope.html#pycapacity.objects.Polytope.from_points">[docs]</a>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">from_points</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">points</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Polytope given as the convex hull of a point cloud (vertices, half-planes and face indices are computed)</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            points (np.array): points as columns (dimension x number of points)</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            Polytope: the convex hull of the points</span>
+<span class="sd">        """</span>
+        <span class="n">p</span> <span class="o">=</span> <span class="bp">cls</span><span class="p">()</span>
+        <span class="n">p</span><span class="o">.</span><span class="n">find_from_point_cloud</span><span class="p">(</span><span class="n">points</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">p</span></div>
+
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">dim</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""dimension of the space the polytope lives in"""</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">vertices</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">atleast_2d</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">vertices</span><span class="p">)</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">H</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">H</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+        <span class="k">return</span> <span class="kc">None</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">nv</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">vertices</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">atleast_2d</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">vertices</span><span class="p">)</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+        <span class="n">nh</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">H</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">H</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="k">return</span> <span class="s2">"Polytope(dim=</span><span class="si">{}</span><span class="s2">, vertices=</span><span class="si">{}</span><span class="s2">, half-planes=</span><span class="si">{}</span><span class="s2">)"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dim</span><span class="p">,</span> <span class="n">nv</span><span class="p">,</span> <span class="n">nh</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_ensure_vertices</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">vertices</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">find_vertices</span><span class="p">()</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">vertices</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"the polytope has neither a vertex nor a half-plane representation"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">atleast_2d</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">vertices</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_ensure_halfplanes</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">H</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">d</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">find_halfplanes</span><span class="p">()</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">H</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"the polytope has neither a vertex nor a half-plane representation"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">H</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">d</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+
+<div class="viewcode-block" id="Polytope.contains">
+<a class="viewcode-back" href="../../pycapacity.polytope.html#pycapacity.objects.Polytope.contains">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">contains</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">points</span><span class="p">,</span> <span class="n">tol</span><span class="o">=</span><span class="mf">1e-9</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Check if points are inside the polytope (using the half-plane representation)</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            points (np.array): one point (vector) or points as columns (dimension x number of points)</span>
+<span class="sd">            tol (float): tolerance on the inequalities (relative to the size of the polytope)</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            bool or np.array of bool: True for the points inside the polytope</span>
+<span class="sd">        """</span>
+        <span class="n">H</span><span class="p">,</span> <span class="n">d</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_ensure_halfplanes</span><span class="p">()</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">points</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+        <span class="n">single</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">1</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="k">if</span> <span class="n">single</span> <span class="k">else</span> <span class="n">x</span>
+        <span class="k">if</span> <span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="n">H</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"points must be given as columns: expected </span><span class="si">{}</span><span class="s2"> rows, got an array of shape </span><span class="si">{}</span><span class="s2">"</span>
+                             <span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">H</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="p">))</span>
+        <span class="n">scale</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">d</span><span class="p">))))</span>
+        <span class="n">inside</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">H</span> <span class="o">@</span> <span class="n">x</span> <span class="o">&lt;=</span> <span class="n">d</span> <span class="o">+</span> <span class="n">tol</span> <span class="o">*</span> <span class="n">scale</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+        <span class="k">return</span> <span class="nb">bool</span><span class="p">(</span><span class="n">inside</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="k">if</span> <span class="n">single</span> <span class="k">else</span> <span class="n">inside</span></div>
+
+
+<div class="viewcode-block" id="Polytope.volume">
+<a class="viewcode-back" href="../../pycapacity.polytope.html#pycapacity.objects.Polytope.volume">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">volume</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Volume of the polytope (area in 2D, length in 1D, zero if the polytope is flat)</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            float: volume of the polytope</span>
+<span class="sd">        """</span>
+        <span class="n">V</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_ensure_vertices</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">V</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ptp</span><span class="p">(</span><span class="n">V</span><span class="p">))</span>
+        <span class="n">_</span><span class="p">,</span> <span class="n">U</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">_affine_hull</span><span class="p">(</span><span class="n">V</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">U</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">V</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span>
+            <span class="k">return</span> <span class="mf">0.0</span>
+        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">ConvexHull</span><span class="p">(</span><span class="n">V</span><span class="o">.</span><span class="n">T</span><span class="p">)</span><span class="o">.</span><span class="n">volume</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="Polytope.reduce">
+<a class="viewcode-back" href="../../pycapacity.polytope.html#pycapacity.objects.Polytope.reduce">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">reduce</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Make the representations of the polytope minimal: only the extreme points as vertices,</span>
+<span class="sd">        one inequality per facet (the redundant inequalities, for example after an intersection, are removed),</span>
+<span class="sd">        and the corresponding triangulated faces.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            Polytope: the polytope itself (for chaining)</span>
+<span class="sd">        """</span>
+        <span class="n">V</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_ensure_vertices</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">find_from_point_cloud</span><span class="p">(</span><span class="n">V</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span></div>
+
+
+    <span class="c1"># minkowski sum of two polytopes (or translation by a vector)</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__add__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">p</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Minkowski sum of two polytopes ``p1 + p2``, or translation of the polytope by a vector ``p + x``.</span>
+
+<span class="sd">        The sum is computed from the vertices of both polytopes, as the convex hull of their pairwise sums</span>
+<span class="sd">        (see :func:`pycapacity.algorithms.minkowski_sum_vertices`); the result has its vertices, half-plane</span>
+<span class="sd">        representation and face indices.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">Polytope</span><span class="p">):</span>
+            <span class="n">V</span> <span class="o">=</span> <span class="n">minkowski_sum_vertices</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_ensure_vertices</span><span class="p">(),</span> <span class="n">p</span><span class="o">.</span><span class="n">_ensure_vertices</span><span class="p">())</span>
+            <span class="k">return</span> <span class="n">Polytope</span><span class="o">.</span><span class="n">from_points</span><span class="p">(</span><span class="n">V</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">isscalar</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="ow">and</span> <span class="n">p</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>  <span class="c1"># sum([p1, p2, ...]) starts from 0</span>
+            <span class="k">return</span> <span class="bp">self</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">dim</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"cannot add a vector of size </span><span class="si">{}</span><span class="s2"> to a polytope of dimension </span><span class="si">{}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">dim</span><span class="p">))</span>
+        <span class="n">P</span> <span class="o">=</span> <span class="n">Polytope</span><span class="p">(</span><span class="n">vertices</span><span class="o">=</span><span class="kc">None</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">vertices</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">atleast_2d</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">vertices</span><span class="p">)</span> <span class="o">+</span> <span class="n">x</span><span class="p">,</span>
+                     <span class="n">face_indices</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">face_indices</span><span class="p">,</span>
+                     <span class="n">H</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">H</span><span class="p">,</span> <span class="n">d</span><span class="o">=</span><span class="kc">None</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">d</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">d</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">H</span> <span class="o">@</span> <span class="n">x</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">P</span>
+
+    <span class="fm">__radd__</span> <span class="o">=</span> <span class="fm">__add__</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__sub__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""translation of the polytope by ``-x``"""</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">Polytope</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"p1 - p2 is not defined: use p1 + (-1)*p2 for the Minkowski sum with the reflected polytope"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span> <span class="o">+</span> <span class="p">(</span><span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">))</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__rmul__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">a</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""scaling of the polytope ``a * p`` (by a scalar ``a``)"""</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isscalar</span><span class="p">(</span><span class="n">a</span><span class="p">):</span>
+            <span class="k">return</span> <span class="bp">NotImplemented</span>
+        <span class="k">if</span> <span class="n">a</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">Polytope</span><span class="o">.</span><span class="n">from_points</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">dim</span><span class="p">,</span> <span class="mi">1</span><span class="p">)))</span>
+        <span class="n">V</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">vertices</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">a</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">atleast_2d</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">vertices</span><span class="p">)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">H</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">s</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sign</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">Polytope</span><span class="p">(</span><span class="n">vertices</span><span class="o">=</span><span class="n">V</span><span class="p">,</span> <span class="n">face_indices</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">face_indices</span><span class="p">,</span> <span class="n">H</span><span class="o">=</span><span class="n">s</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">H</span><span class="p">,</span> <span class="n">d</span><span class="o">=</span><span class="nb">abs</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">d</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">Polytope</span><span class="p">(</span><span class="n">vertices</span><span class="o">=</span><span class="n">V</span><span class="p">,</span> <span class="n">face_indices</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">face_indices</span><span class="p">)</span>
+
+    <span class="fm">__mul__</span> <span class="o">=</span> <span class="fm">__rmul__</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__rmatmul__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">A</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Linear image ``A @ p = {A x | x in p}`` of the polytope, for example a change of frame ``R @ p``.</span>
+
+<span class="sd">        For an invertible square matrix the half-plane representation is transformed as well</span>
+<span class="sd">        (``H A^{-1} y &lt;= d``), otherwise it is computed from the vertices.</span>
+<span class="sd">        """</span>
+        <span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">atleast_2d</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">))</span>
+        <span class="n">V</span> <span class="o">=</span> <span class="n">A</span> <span class="o">@</span> <span class="bp">self</span><span class="o">.</span><span class="n">_ensure_vertices</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">A</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="n">A</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">H</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">Ainv</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">inv</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">cond</span><span class="p">(</span><span class="n">A</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e12</span><span class="p">:</span>
+                    <span class="k">return</span> <span class="n">Polytope</span><span class="p">(</span><span class="n">vertices</span><span class="o">=</span><span class="n">V</span><span class="p">,</span> <span class="n">face_indices</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">face_indices</span><span class="p">,</span> <span class="n">H</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">H</span> <span class="o">@</span> <span class="n">Ainv</span><span class="p">,</span> <span class="n">d</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">d</span><span class="p">)</span>
+            <span class="k">except</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">LinAlgError</span><span class="p">:</span>
+                <span class="k">pass</span>
+        <span class="k">return</span> <span class="n">Polytope</span><span class="o">.</span><span class="n">from_points</span><span class="p">(</span><span class="n">V</span><span class="p">)</span>
+
+    <span class="c1"># intersecting two polytopes</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__and__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">p</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Intersection of two polytopes ``p1 &amp; p2``: the half-plane representations are stacked</span>
+<span class="sd">        (duplicated rows removed). The vertices are computed when needed (``find_vertices``, plotting);</span>
+<span class="sd">        use ``reduce()`` to remove the redundant inequalities.</span>
+<span class="sd">        """</span>
+        <span class="n">H1</span><span class="p">,</span> <span class="n">d1</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_ensure_halfplanes</span><span class="p">()</span>
+        <span class="n">H2</span><span class="p">,</span> <span class="n">d2</span> <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">_ensure_halfplanes</span><span class="p">()</span>
+        <span class="n">H_int</span><span class="p">,</span> <span class="n">d_int</span> <span class="o">=</span> <span class="n">algorithms</span><span class="o">.</span><span class="n">_unique_rows</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">((</span><span class="n">H1</span><span class="p">,</span> <span class="n">H2</span><span class="p">)),</span> <span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">((</span><span class="n">d1</span><span class="p">,</span> <span class="n">d2</span><span class="p">)),</span> <span class="n">tol</span><span class="o">=</span><span class="mf">1e-12</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">Polytope</span><span class="p">(</span><span class="n">H</span><span class="o">=</span><span class="n">H_int</span><span class="p">,</span><span class="n">d</span><span class="o">=</span><span class="n">d_int</span><span class="p">)</span>
+
+    <span class="c1"># implement chebyshev ball</span>
+<div class="viewcode-block" id="Polytope.chebyshev_ball">
+<a class="viewcode-back" href="../../pycapacity.polytope.html#pycapacity.objects.Polytope.chebyshev_ball">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">chebyshev_ball</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Function calculating the Chebyshev ball of the polytope, the largest ball that can be inscribed in the polytope. </span>
+<span class="sd">        The function calculates the center and radius of the ball and returns an ellipsoid object representing the Chebyshev ball of the polytope</span>
+
+<span class="sd">        Th function uses one Linear Programming problem to find the Chebyshev ball of the polytope.</span>
+<span class="sd">        See also: https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.HalfspaceIntersection.html#r9b902253b317-1</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            Ellipsoid(Ellipsoid): an ellipsoid object representing the Chebyshev ball of the polytope</span>
+<span class="sd">        </span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">H</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">d</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">find_halfplanes</span><span class="p">()</span>
+        <span class="n">center</span><span class="p">,</span> <span class="n">radius</span> <span class="o">=</span> <span class="n">chebyshev_ball</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">H</span><span class="p">,</span><span class="bp">self</span><span class="o">.</span><span class="n">d</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">Ellipsoid</span><span class="p">(</span><span class="n">radii</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">H</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">],)</span><span class="o">*</span><span class="n">radius</span><span class="p">,</span><span class="n">rotation</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">H</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span> <span class="n">center</span><span class="o">=</span><span class="n">center</span><span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="Ellipsoid">
+<a class="viewcode-back" href="../../pycapacity.polytope.html#pycapacity.objects.Ellipsoid">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Ellipsoid</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    A generic class representing an ellipsoid with a list of radii and rotation matrix, where </span>
+<span class="sd">    every column of the rotation matrix is a vector of the ellipsoid's axes</span>
+
+<span class="sd">    .. math::</span>
+<span class="sd">        \\mathcal E = \\{x ~|~ x^T R^T W R x \\leq 1 \\}</span>
+
+<span class="sd">    where :math:`W = diag(r_1^{-2}, r_2^{-2}, \\ldots, r_n^{-2})` and :math:`r_i` are radii of the ellipsoid, while :math:`R` is the rotation matrix</span>
+<span class="sd">    </span>
+
+<span class="sd">    :ivar center: ellipsoid center</span>
+<span class="sd">    :ivar radii: radii of the ellipsoid</span>
+<span class="sd">    :ivar rotation: rotation of the ellipsoid SO3 matrix</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">radii</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">rotation</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">center</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">radii</span> <span class="o">=</span> <span class="n">radii</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">rotation</span> <span class="o">=</span> <span class="n">rotation</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">center</span> <span class="o">=</span> <span class="n">center</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023, Antun Skuric.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+       <!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-M9K0ZYS45T"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-M9K0ZYS45T');
+</script>
+
+
+</body>
+</html>

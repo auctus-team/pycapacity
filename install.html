@@ -1,0 +1,217 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Installation &mdash; pycapacity v3.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/my_theme.css?v=a73968dd" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=02ca2d8c"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Working with polytopes" href="polytopes.html" />
+    <link rel="prev" title="Capacity metrics" href="README.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            pycapacity
+          </a>
+<div class="wy-side-nav-search"  style="margin-bottom: 0px;">
+  <a href="https://github.com/auctus-team/pycapacity" class="icon icon-github" style="margin-bottom: 0px;"> View on Github</a>
+</div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="README.html">Capacity metrics</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#optional-extras">Optional extras</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#installing-from-source">Installing from source</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#the-compiled-backend-from-source">The compiled backend from source</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#robotics-and-biomechanics-libraries">Robotics and biomechanics libraries</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">User guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="polytopes.html">Working with polytopes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="algorithms.html">Polytope algorithms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="comparison.html">Comparison with other methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="backend.html">C++ acceleration</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="examples/robots.html">Robots</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/human.html">Human musculoskeletal models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/polytopes.html">Polytopes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/control.html">Polytopes as constraints in control</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="pycapacity.html">API documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="citing.html">Citing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contirbuting.html">Contributing and issues</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">pycapacity</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Installation</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/auctus-team/pycapacity/blob/master/docs/source/install.md" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="installation">
+<h1>Installation<a class="headerlink" href="#installation" title="Link to this heading"></a></h1>
+<p>Install <code class="docutils literal notranslate"><span class="pre">pycapacity</span></code> with pip (tested with Python 3.10 and newer):</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>pycapacity
+</pre></div>
+</div>
+<p>and import the modules you need:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pycapacity.robot</span>        <span class="c1"># robot capacity metrics</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pycapacity.human</span>        <span class="c1"># human musculoskeletal capacity metrics</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pycapacity.algorithms</span>   <span class="c1"># the polytope algorithms</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pycapacity.objects</span>      <span class="c1"># Polytope and Ellipsoid</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pycapacity.visual</span>       <span class="c1"># matplotlib plotting</span>
+</pre></div>
+</div>
+<section id="optional-extras">
+<h2>Optional extras<a class="headerlink" href="#optional-extras" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">pycapacity[fast]</span></code> adds the compiled backend <code class="docutils literal notranslate"><span class="pre">pycapacity-cpp</span></code>: 6 to 50 times faster polytopes, used automatically (see <a class="reference internal" href="backend.html"><span class="doc">C++ acceleration</span></a>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">pycapacity[cvxopt]</span></code> adds <code class="docutils literal notranslate"><span class="pre">cvxopt</span></code> (GLPK): slightly faster linear programs for small problems, and the <code class="docutils literal notranslate"><span class="pre">'qp'</span></code> option of <code class="docutils literal notranslate"><span class="pre">human.torque_to_muscle_force</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">pycddlib</span> <span class="pre">pypoman</span></code> adds the reference methods: the exact <code class="docutils literal notranslate"><span class="pre">pycapacity.polyhedral</span></code> functions, used for comparisons</p></li>
+</ul>
+<p>The extras can be combined: <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;pycapacity[fast,cvxopt]&quot;</span></code>.</p>
+<p>The compiled backend is distributed as pre-built wheels for Linux (x86_64, aarch64), macOS (Apple Silicon and Intel) and Windows, so no compiler is needed.</p>
+</section>
+<section id="installing-from-source">
+<h2>Installing from source<a class="headerlink" href="#installing-from-source" title="Link to this heading"></a></h2>
+<p>Directly from the git repository:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>git+https://github.com/auctus-team/pycapacity.git
+</pre></div>
+</div>
+<p>or, to modify the code, clone it and install it in editable mode:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/auctus-team/pycapacity.git
+<span class="nb">cd</span><span class="w"> </span>pycapacity
+pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.
+</pre></div>
+</div>
+<p>and run the unit tests to check the installation:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>pytest
+pytest<span class="w"> </span>tests
+</pre></div>
+</div>
+<section id="the-compiled-backend-from-source">
+<h3>The compiled backend from source<a class="headerlink" href="#the-compiled-backend-from-source" title="Link to this heading"></a></h3>
+<p>Building <code class="docutils literal notranslate"><span class="pre">pycapacity-cpp</span></code> needs a C++17 compiler and CMake; its dependencies (Eigen, Qhull, HiGHS) are downloaded during the build if they are not found. From the repository folder:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>./cpp
+</pre></div>
+</div>
+<p>With conda, the environment file installs everything, compiler included, from conda-forge:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>env<span class="w"> </span>create<span class="w"> </span>-f<span class="w"> </span>cpp/environment.yml
+conda<span class="w"> </span>activate<span class="w"> </span>pycapacity
+</pre></div>
+</div>
+</section>
+</section>
+<section id="robotics-and-biomechanics-libraries">
+<h2>Robotics and biomechanics libraries<a class="headerlink" href="#robotics-and-biomechanics-libraries" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">pycapacity</span></code> only needs numpy arrays (Jacobians, mass matrices, limits), so it works with any library that provides them. The tutorials use:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">pinocchio</span></code> and <code class="docutils literal notranslate"><span class="pre">robot_descriptions</span></code>: <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">pin</span> <span class="pre">robot_descriptions</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">robotics-toolbox-python</span></code>: <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">roboticstoolbox-python</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mujoco</span></code>: <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">mujoco</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">biorbd</span></code> (conda only): <code class="docutils literal notranslate"><span class="pre">conda</span> <span class="pre">install</span> <span class="pre">-c</span> <span class="pre">conda-forge</span> <span class="pre">biorbd</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">opensim</span></code> (conda only): <code class="docutils literal notranslate"><span class="pre">conda</span> <span class="pre">install</span> <span class="pre">-c</span> <span class="pre">opensim-org</span> <span class="pre">opensim</span></code></p></li>
+</ul>
+<p>See the tutorials for <a class="reference internal" href="examples/robots.html"><span class="doc">robots</span></a>, <a class="reference internal" href="examples/human.html"><span class="doc">human models</span></a> and <a class="reference internal" href="examples/polytopes.html"><span class="doc">polytopes</span></a> for complete examples.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="README.html" class="btn btn-neutral float-left" title="Capacity metrics" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="polytopes.html" class="btn btn-neutral float-right" title="Working with polytopes" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023, Antun Skuric.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+       <!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-M9K0ZYS45T"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-M9K0ZYS45T');
+</script>
+
+
+</body>
+</html>

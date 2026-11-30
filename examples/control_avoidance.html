@@ -1,0 +1,202 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Two robots sharing a workspace &mdash; pycapacity v3.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/my_theme.css?v=a73968dd" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=02ca2d8c"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Human-robot load sharing" href="control_load_sharing.html" />
+    <link rel="prev" title="Polytopes as constraints in control" href="control.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            pycapacity
+          </a>
+<div class="wy-side-nav-search"  style="margin-bottom: 0px;">
+  <a href="https://github.com/auctus-team/pycapacity" class="icon icon-github" style="margin-bottom: 0px;"> View on Github</a>
+</div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../README.html">Capacity metrics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">User guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../polytopes.html">Working with polytopes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../algorithms.html">Polytope algorithms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../comparison.html">Comparison with other methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../backend.html">C++ acceleration</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="robots.html">Robots</a></li>
+<li class="toctree-l1"><a class="reference internal" href="human.html">Human musculoskeletal models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="polytopes.html">Polytopes</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="control.html">Polytopes as constraints in control</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Two robots sharing a workspace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="control_load_sharing.html">Human-robot load sharing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="control_two_robots.html">Two robots carrying a box</a></li>
+<li class="toctree-l2"><a class="reference internal" href="control_time_optimal.html">Time-optimal motion along a path</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../pycapacity.html">API documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changelog.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../citing.html">Citing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contirbuting.html">Contributing and issues</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">pycapacity</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="control.html">Polytopes as constraints in control</a></li>
+      <li class="breadcrumb-item active">Two robots sharing a workspace</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/auctus-team/pycapacity/blob/master/docs/source/examples/control_avoidance.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="two-robots-sharing-a-workspace">
+<h1>Two robots sharing a workspace<a class="headerlink" href="#two-robots-sharing-a-workspace" title="Link to this heading"></a></h1>
+<a class="reference internal image-reference" href="../_images/control_reachable_space_avoidance.gif"><img alt="Robot A backs away from the 200 ms reachable space of robot B (red)" src="../_images/control_reachable_space_avoidance.gif" style="width: 60%;" />
+</a>
+<p>Two Franka Emika Panda robots work in the same space. Robot A holds its end-effector at a point, with its z axis pointing down. Robot B is moved by you with three sliders that set the target of its end-effector. Robot A must never put its end-effector where robot B’s end-effector could be within the next 200 ms.</p>
+<p>At every control step:</p>
+<ol class="arabic simple">
+<li><p>the reachable space of B’s end-effector within 200 ms (red) is computed with the nonlinear ray shooting method, <a class="reference internal" href="../pycapacity.robot.html#pycapacity.robot.reachable_space_nonlinear" title="pycapacity.robot.reachable_space_nonlinear"><code class="xref py py-func docutils literal notranslate"><span class="pre">pycapacity.robot.reachable_space_nonlinear()</span></code></a>, from B’s forward kinematics and its joint position and velocity limits, and then its half-space representation <span class="math notranslate nohighlight">\(Hx \leq d\)</span>;</p></li>
+<li><p>robot A’s joint velocities <span class="math notranslate nohighlight">\(\dot{q}\)</span> come from a QP that holds A’s point and keeps A’s end-effector outside B’s reachable space by a margin of 5 cm:</p></li>
+</ol>
+<div class="math notranslate nohighlight">
+\[\min_{\dot{q}, s} ~\|J\dot{q} - v\|^2 + \|J_o\dot{q} - \omega\|^2 + w s^2
+\quad \text{s.t.} \quad
+h_k^T(x + J\dot{q}\,\Delta t) \geq b_k + \text{margin} - s, \quad
+\text{joint limits}, \quad s \geq 0\]</div>
+<p>where <span class="math notranslate nohighlight">\(v = k_p(x_{ref} - x)\)</span>, the second term turns the end-effector’s z axis down, and <span class="math notranslate nohighlight">\(h_k^T x \leq b_k\)</span> is one row of <span class="math notranslate nohighlight">\(Hx \leq d\)</span>, normalised.</p>
+<p>“Outside a convex set” is not a convex constraint, but being on the outer side of one of its faces is enough to be outside. Each step, among the faces A is outside of, the QP uses the one whose outer side contains A’s point the most. This keeps the problem a small QP (8 variables, 1 inequality), at the price of being conservative. Only the end-effector points are considered, not the whole arms.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>examples/control/reachable_space_avoidance.py<span class="w">              </span><span class="c1"># move robot B with sliders</span>
+python<span class="w"> </span>examples/control/reachable_space_avoidance.py<span class="w"> </span>--headless<span class="w">   </span><span class="c1"># B reaches towards A and back; A must never be inside its reach</span>
+</pre></div>
+</div>
+<p><a class="reference external" href="https://github.com/auctus-team/pycapacity/blob/master/examples/control/reachable_space_avoidance.py">See the script on Github</a>.</p>
+<p>The same idea in a few lines, with random Jacobians and the reachable space of B approximated as <span class="math notranslate nohighlight">\(x_B + T\,\mathcal{V}\)</span> (velocity polytope <span class="math notranslate nohighlight">\(\mathcal{V}\)</span>, horizon <span class="math notranslate nohighlight">\(T\)</span>), <code class="docutils literal notranslate"><span class="pre">examples/control/minimal/avoid_reachable_space.py</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Minimal: robot A moves towards a target but stays out of the space robot B can reach within 0.2 s</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">qpsolvers</span><span class="w"> </span><span class="kn">import</span> <span class="n">solve_qp</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pycapacity.robot</span><span class="w"> </span><span class="kn">import</span> <span class="n">velocity_polytope</span>
+
+<span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">dt</span><span class="p">,</span> <span class="n">horizon</span><span class="p">,</span> <span class="n">margin</span> <span class="o">=</span> <span class="mf">0.02</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.05</span>
+
+<span class="c1"># robot B: everything its end-effector can reach within the horizon,  x_b + horizon * V,  as H x &lt;= d</span>
+<span class="n">J_b</span><span class="p">,</span> <span class="n">x_b</span><span class="p">,</span> <span class="n">dq_max_b</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">]),</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span>
+<span class="n">V</span> <span class="o">=</span> <span class="n">velocity_polytope</span><span class="p">(</span><span class="n">J_b</span><span class="p">,</span> <span class="n">dq_max_b</span><span class="p">,</span> <span class="o">-</span><span class="n">dq_max_b</span><span class="p">)</span>
+<span class="n">V</span><span class="o">.</span><span class="n">find_halfplanes</span><span class="p">()</span>
+<span class="n">n</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">V</span><span class="o">.</span><span class="n">H</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">H</span><span class="p">,</span> <span class="n">d</span> <span class="o">=</span> <span class="n">V</span><span class="o">.</span><span class="n">H</span> <span class="o">/</span> <span class="n">n</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">],</span> <span class="p">(</span><span class="n">horizon</span> <span class="o">*</span> <span class="n">V</span><span class="o">.</span><span class="n">d</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span> <span class="o">+</span> <span class="n">V</span><span class="o">.</span><span class="n">H</span> <span class="o">@</span> <span class="n">x_b</span><span class="p">)</span> <span class="o">/</span> <span class="n">n</span>     <span class="c1"># normalised rows</span>
+
+<span class="c1"># robot A: end-effector x_a, Jacobian J_a, wants to go to x_target</span>
+<span class="n">J_a</span><span class="p">,</span> <span class="n">x_a</span><span class="p">,</span> <span class="n">x_target</span><span class="p">,</span> <span class="n">dq_max_a</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">7</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">]),</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">]),</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="mi">7</span><span class="p">)</span>
+
+<span class="c1"># being outside one face is enough to be outside the polytope: take the face A is the most outside of</span>
+<span class="n">k</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">H</span> <span class="o">@</span> <span class="n">x_a</span> <span class="o">-</span> <span class="n">d</span><span class="p">)</span>
+<span class="c1"># QP in dq:  min ||J_a dq - v||^2   s.t.   h_k (x_a + J_a dq dt) &gt;= d_k + margin,   |dq| &lt;= dq_max</span>
+<span class="n">v</span> <span class="o">=</span> <span class="mi">5</span> <span class="o">*</span> <span class="p">(</span><span class="n">x_target</span> <span class="o">-</span> <span class="n">x_a</span><span class="p">)</span>
+<span class="n">dq</span> <span class="o">=</span> <span class="n">solve_qp</span><span class="p">(</span><span class="n">J_a</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">J_a</span> <span class="o">+</span> <span class="mf">1e-6</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">7</span><span class="p">),</span> <span class="o">-</span><span class="n">J_a</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">v</span><span class="p">,</span>
+              <span class="o">-</span><span class="n">dt</span> <span class="o">*</span> <span class="n">H</span><span class="p">[</span><span class="n">k</span><span class="p">:</span><span class="n">k</span><span class="o">+</span><span class="mi">1</span><span class="p">]</span> <span class="o">@</span> <span class="n">J_a</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">H</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">@</span> <span class="n">x_a</span> <span class="o">-</span> <span class="n">d</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">-</span> <span class="n">margin</span><span class="p">]),</span>
+              <span class="n">lb</span><span class="o">=-</span><span class="n">dq_max_a</span><span class="p">,</span> <span class="n">ub</span><span class="o">=</span><span class="n">dq_max_a</span><span class="p">,</span> <span class="n">solver</span><span class="o">=</span><span class="s2">"proxqp"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"next position"</span><span class="p">,</span> <span class="p">(</span><span class="n">x_a</span> <span class="o">+</span> <span class="n">J_a</span> <span class="o">@</span> <span class="n">dq</span> <span class="o">*</span> <span class="n">dt</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span> <span class="s2">"outside B's reach:"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">H</span> <span class="o">@</span> <span class="p">(</span><span class="n">x_a</span> <span class="o">+</span> <span class="n">J_a</span> <span class="o">@</span> <span class="n">dq</span> <span class="o">*</span> <span class="n">dt</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">d</span><span class="p">))</span>
+</pre></div>
+</div>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="control.html" class="btn btn-neutral float-left" title="Polytopes as constraints in control" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="control_load_sharing.html" class="btn btn-neutral float-right" title="Human-robot load sharing" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023, Antun Skuric.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+       <!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-M9K0ZYS45T"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-M9K0ZYS45T');
+</script>
+
+
+</body>
+</html>

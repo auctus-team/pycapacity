@@ -1,0 +1,205 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>C++ acceleration &mdash; pycapacity v3.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/my_theme.css?v=a73968dd" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=02ca2d8c"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Robots" href="examples/robots.html" />
+    <link rel="prev" title="Comparison with other methods" href="comparison.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            pycapacity
+          </a>
+<div class="wy-side-nav-search"  style="margin-bottom: 0px;">
+  <a href="https://github.com/auctus-team/pycapacity" class="icon icon-github" style="margin-bottom: 0px;"> View on Github</a>
+</div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="README.html">Capacity metrics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="install.html">Installation</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">User guide</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="polytopes.html">Working with polytopes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="algorithms.html">Polytope algorithms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="comparison.html">Comparison with other methods</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">C++ acceleration</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#installation">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#linear-programs-of-the-python-implementation">Linear programs of the Python implementation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#timings">Timings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#why-the-ichm-is-fast">Why the ICHM is fast</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#general-polytope-projection">General polytope projection</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="examples/robots.html">Robots</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/human.html">Human musculoskeletal models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/polytopes.html">Polytopes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/control.html">Polytopes as constraints in control</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="pycapacity.html">API documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="citing.html">Citing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contirbuting.html">Contributing and issues</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">pycapacity</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">C++ acceleration</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/auctus-team/pycapacity/blob/master/docs/source/backend.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="c-acceleration">
+<h1>C++ acceleration<a class="headerlink" href="#c-acceleration" title="Link to this heading"></a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">pycapacity</span></code> is written in Python and needs nothing else. The optional package <code class="docutils literal notranslate"><span class="pre">pycapacity-cpp</span></code> makes the same functions 6 to 50 times faster. It is in the <code class="docutils literal notranslate"><span class="pre">cpp/</span></code> folder of the repository and provides C++ implementations of the polytope algorithms of <code class="docutils literal notranslate"><span class="pre">pycapacity</span></code>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">hyper_plane_shift_method</span></code> (HPSM): velocity and acceleration polytopes (robot and human)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">vertex_enumeration_vepoli2</span></code>: robot force polytopes</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">iterative_convex_hull_method</span></code> (ICHM): human force and velocity polytopes, reachable space, any problem of the unified form</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">hspace_to_vertex</span></code> in 2D and 3D: every polytope given by its half-spaces</p></li>
+</ul>
+<p>When it is installed, <code class="docutils literal notranslate"><span class="pre">pycapacity</span></code> uses it <strong>automatically</strong>: the functions of <code class="docutils literal notranslate"><span class="pre">pycapacity.algorithms</span></code>, and so every <code class="docutils literal notranslate"><span class="pre">robot.*</span></code> and <code class="docutils literal notranslate"><span class="pre">human.*</span></code> polytope function, keep their inputs and outputs and run in C++.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pycapacity.algorithms</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">algos</span>
+<span class="n">algos</span><span class="o">.</span><span class="n">get_backend</span><span class="p">()</span>          <span class="c1"># 'cpp' or 'python'</span>
+<span class="n">algos</span><span class="o">.</span><span class="n">set_backend</span><span class="p">(</span><span class="s2">"python"</span><span class="p">)</span>  <span class="c1"># or "cpp", "auto" (default: C++ if installed)</span>
+</pre></div>
+</div>
+<p>or set the environment variable <code class="docutils literal notranslate"><span class="pre">PYCAPACITY_BACKEND=python</span></code> before importing <code class="docutils literal notranslate"><span class="pre">pycapacity</span></code>.</p>
+<section id="installation">
+<h2>Installation<a class="headerlink" href="#installation" title="Link to this heading"></a></h2>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>pycapacity<span class="o">[</span>fast<span class="o">]</span>
+</pre></div>
+</div>
+<p>Pre-built wheels are available for Linux, macOS and Windows; see <a class="reference internal" href="install.html"><span class="doc">Installation</span></a> for building it from source or with conda.</p>
+</section>
+<section id="linear-programs-of-the-python-implementation">
+<h2>Linear programs of the Python implementation<a class="headerlink" href="#linear-programs-of-the-python-implementation" title="Link to this heading"></a></h2>
+<p>Without <code class="docutils literal notranslate"><span class="pre">pycapacity-cpp</span></code>, the ICHM and the other functions that solve linear programs use HiGHS (<code class="docutils literal notranslate"><span class="pre">highspy</span></code>, installed with <code class="docutils literal notranslate"><span class="pre">pycapacity</span></code>), or GLPK when <code class="docutils literal notranslate"><span class="pre">cvxopt</span></code> is installed (<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">pycapacity[cvxopt]</span></code>) and the problem is small (up to 64 variables), where it is faster. The choice can be forced:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pycapacity.algorithms</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">algos</span>
+<span class="n">algos</span><span class="o">.</span><span class="n">set_lp_solver</span><span class="p">(</span><span class="s2">"highs"</span><span class="p">)</span>   <span class="c1"># or "glpk", "auto" (default)</span>
+</pre></div>
+</div>
+<p>or with the environment variable <code class="docutils literal notranslate"><span class="pre">PYCAPACITY_LP_SOLVER</span></code>.</p>
+</section>
+<section id="timings">
+<h2>Timings<a class="headerlink" href="#timings" title="Link to this heading"></a></h2>
+<p>On whole <code class="docutils literal notranslate"><span class="pre">pycapacity</span></code> calls, the C++ implementation is 6 to 50 times faster than the Python one: from 6 to 7 times for the robot velocity and acceleration polytopes (HPSM) to about 50 times for the robot force polytope (VEPOLI<sup>2</sup>), and 25 to 30 times for the human force and velocity polytopes (ICHM). The measured times of every metric, with both implementations, are in the tables of <a class="reference internal" href="algorithms.html"><span class="doc">Polytope evaluation algorithms</span></a>; the comparison with other methods (Qhull, DDM, Bretl and Lall) is in <a class="reference internal" href="comparison.html"><span class="doc">Comparison with other methods</span></a>.</p>
+<p>Run <code class="docutils literal notranslate"><span class="pre">examples/scripts/backend_comparison.py</span></code> for a quick check on your machine.</p>
+</section>
+<section id="why-the-ichm-is-fast">
+<h2>Why the ICHM is fast<a class="headerlink" href="#why-the-ichm-is-fast" title="Link to this heading"></a></h2>
+<p>Almost all the time of the ICHM goes into the linear programs, one per facet, each solved for a new cost on the same constraints with very few rows. A general LP solver spends ~150 µs per call in setup even for 3 pivots (HiGHS, GLPK), so <code class="docutils literal notranslate"><span class="pre">pycapacity_cpp</span></code> uses a small dense bounded-variable primal simplex that keeps its basis between calls (the previous optimum stays feasible when only the cost changes), flips all wrong-bound variables at once when possible, and solves the facets in an order where consecutive normals are close. A typical LP then takes 2-20 µs. Every solution is checked and HiGHS solves it instead if the check fails.</p>
+</section>
+<section id="general-polytope-projection">
+<h2>General polytope projection<a class="headerlink" href="#general-polytope-projection" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">pycapacity_cpp.project_polytope</span></code> computes the projection of any bounded polytope</p>
+<div class="math notranslate nohighlight">
+\[P = \{E x + f ~|~ A x \leq b,~ C x = d\}\]</div>
+<p>in any output dimension, with the same arguments and result as <code class="docutils literal notranslate"><span class="pre">pypoman.project_polytope</span></code>, using the ICHM: the result is within <code class="docutils literal notranslate"><span class="pre">tol</span></code> of the exact projection (an inner approximation; exact up to the LP precision for small <code class="docutils literal notranslate"><span class="pre">tol</span></code>).</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pycapacity_cpp</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pc</span>
+<span class="n">vertices</span> <span class="o">=</span> <span class="n">pc</span><span class="o">.</span><span class="n">project_polytope</span><span class="p">((</span><span class="n">E</span><span class="p">,</span> <span class="n">f</span><span class="p">),</span> <span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">b</span><span class="p">),</span> <span class="p">(</span><span class="n">C</span><span class="p">,</span> <span class="n">d</span><span class="p">),</span> <span class="n">tol</span><span class="o">=</span><span class="mf">1e-6</span><span class="p">)</span>
+<span class="n">vertices</span><span class="p">,</span> <span class="n">H</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">info</span> <span class="o">=</span> <span class="n">pc</span><span class="o">.</span><span class="n">project_polytope</span><span class="p">((</span><span class="n">E</span><span class="p">,</span> <span class="n">f</span><span class="p">),</span> <span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">b</span><span class="p">),</span> <span class="p">(</span><span class="n">C</span><span class="p">,</span> <span class="n">d</span><span class="p">),</span> <span class="n">tol</span><span class="o">=</span><span class="mf">1e-6</span><span class="p">,</span> <span class="n">return_info</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Inequality rows with a single nonzero are used as variable bounds; with up to 200 other constraint rows the LPs use the dense simplex, beyond that HiGHS. See <code class="docutils literal notranslate"><span class="pre">examples/scripts/general_projection.py</span></code>.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="comparison.html" class="btn btn-neutral float-left" title="Comparison with other methods" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="examples/robots.html" class="btn btn-neutral float-right" title="Robots" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023, Antun Skuric.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+       <!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-M9K0ZYS45T"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-M9K0ZYS45T');
+</script>
+
+
+</body>
+</html>

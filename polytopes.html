@@ -1,0 +1,285 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Working with polytopes &mdash; pycapacity v3.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/my_theme.css?v=a73968dd" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=02ca2d8c"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Polytope evaluation algorithms" href="algorithms.html" />
+    <link rel="prev" title="Installation" href="install.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            pycapacity
+          </a>
+<div class="wy-side-nav-search"  style="margin-bottom: 0px;">
+  <a href="https://github.com/auctus-team/pycapacity" class="icon icon-github" style="margin-bottom: 0px;"> View on Github</a>
+</div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="README.html">Capacity metrics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="install.html">Installation</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">User guide</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Working with polytopes</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#representations">Representations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#creating-polytopes">Creating polytopes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#operations">Operations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#example-two-arms-holding-an-object">Example: two arms holding an object</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#more-examples">More examples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="algorithms.html">Polytope algorithms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="comparison.html">Comparison with other methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="backend.html">C++ acceleration</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="examples/robots.html">Robots</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/human.html">Human musculoskeletal models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/polytopes.html">Polytopes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/control.html">Polytopes as constraints in control</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="pycapacity.html">API documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="citing.html">Citing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contirbuting.html">Contributing and issues</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">pycapacity</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Working with polytopes</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/auctus-team/pycapacity/blob/master/docs/source/polytopes.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="working-with-polytopes">
+<h1>Working with polytopes<a class="headerlink" href="#working-with-polytopes" title="Link to this heading"></a></h1>
+<p>Every polytope function of <code class="docutils literal notranslate"><span class="pre">pycapacity</span></code> (<code class="docutils literal notranslate"><span class="pre">robot.*_polytope</span></code>, <code class="docutils literal notranslate"><span class="pre">human.*_polytope</span></code>, …) returns a <a class="reference internal" href="pycapacity.polytope.html#pycapacity.objects.Polytope" title="pycapacity.objects.Polytope"><code class="xref py py-class docutils literal notranslate"><span class="pre">pycapacity.objects.Polytope</span></code></a>. This page shows what the object holds and what can be done with it.</p>
+<section id="representations">
+<h2>Representations<a class="headerlink" href="#representations" title="Link to this heading"></a></h2>
+<p>A polytope can be described by its vertices or by a set of inequalities, and a <code class="docutils literal notranslate"><span class="pre">Polytope</span></code> keeps both:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 75.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>attribute</p></th>
+<th class="head"><p>content</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">vertices</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(\mathcal{V}\)</span>-representation: the vertices as columns, an array of shape <code class="docutils literal notranslate"><span class="pre">(dimension,</span> <span class="pre">number</span> <span class="pre">of</span> <span class="pre">vertices)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">H</span></code>, <code class="docutils literal notranslate"><span class="pre">d</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(\mathcal{H}\)</span>-representation: the inequalities <span class="math notranslate nohighlight">\(Hx \leq d\)</span>, one row per facet</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">face_indices</span></code>, <code class="docutils literal notranslate"><span class="pre">faces</span></code></p></td>
+<td><p>triangulated faces (indices of the vertices, and their coordinates), used for plotting and meshes</p></td>
+</tr>
+</tbody>
+</table>
+<p>The missing representation is computed when needed, or explicitly with <code class="docutils literal notranslate"><span class="pre">find_vertices()</span></code>, <code class="docutils literal notranslate"><span class="pre">find_halfplanes()</span></code> and <code class="docutils literal notranslate"><span class="pre">find_faces()</span></code>. The conversions are exact: only the extreme points are kept as vertices, each facet gives one inequality, and flat (lower dimensional) polytopes are supported, for example the velocity polytope of a planar arm seen in 3D, which is a polygon.</p>
+</section>
+<section id="creating-polytopes">
+<h2>Creating polytopes<a class="headerlink" href="#creating-polytopes" title="Link to this heading"></a></h2>
+<p>Besides the capacity functions, a polytope can be created directly:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pycapacity.objects</span><span class="w"> </span><span class="kn">import</span> <span class="n">Polytope</span>
+
+<span class="n">P1</span> <span class="o">=</span> <span class="n">Polytope</span><span class="p">(</span><span class="n">vertices</span><span class="o">=</span><span class="n">V</span><span class="p">)</span>             <span class="c1"># V: points as columns, (dimension, N)</span>
+<span class="n">P2</span> <span class="o">=</span> <span class="n">Polytope</span><span class="p">(</span><span class="n">H</span><span class="o">=</span><span class="n">H</span><span class="p">,</span> <span class="n">d</span><span class="o">=</span><span class="n">d</span><span class="p">)</span>               <span class="c1"># {x | Hx &lt;= d}</span>
+<span class="n">P3</span> <span class="o">=</span> <span class="n">Polytope</span><span class="o">.</span><span class="n">from_points</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>          <span class="c1"># convex hull of a point cloud (only its extreme points are kept)</span>
+</pre></div>
+</div>
+</section>
+<section id="operations">
+<h2>Operations<a class="headerlink" href="#operations" title="Link to this heading"></a></h2>
+<p>Polytopes are combined with the usual Python operators:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 30.0%" />
+<col style="width: 45.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>operation</p></th>
+<th class="head"><p>meaning</p></th>
+<th class="head"><p>example use</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">P1</span> <span class="pre">+</span> <span class="pre">P2</span></code></p></td>
+<td><p>Minkowski sum</p></td>
+<td><p>the forces two arms can apply together on an object</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">P1</span> <span class="pre">&amp;</span> <span class="pre">P2</span></code></p></td>
+<td><p>intersection</p></td>
+<td><p>the forces each of two arms can apply on its own</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">A</span> <span class="pre">&#64;</span> <span class="pre">P</span></code></p></td>
+<td><p>linear map <span class="math notranslate nohighlight">\(\{Ax ~|~ x \in P\}\)</span></p></td>
+<td><p>a polytope expressed in another frame (<code class="docutils literal notranslate"><span class="pre">R.T</span> <span class="pre">&#64;</span> <span class="pre">P</span></code>), a projection onto a plane</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">P</span> <span class="pre">+</span> <span class="pre">x</span></code>, <code class="docutils literal notranslate"><span class="pre">P</span> <span class="pre">-</span> <span class="pre">x</span></code></p></td>
+<td><p>translation</p></td>
+<td><p>the capacity left once a known force is applied</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">*</span> <span class="pre">P</span></code></p></td>
+<td><p>scaling (a negative <code class="docutils literal notranslate"><span class="pre">a</span></code> also reflects the polytope)</p></td>
+<td><p>a safety margin, units</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sum([P1,</span> <span class="pre">P2,</span> <span class="pre">P3])</span></code></p></td>
+<td><p>Minkowski sum of several polytopes</p></td>
+<td><p>several arms or fingers</p></td>
+</tr>
+</tbody>
+</table>
+<p>and queried with:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">P.contains(x)</span></code>: whether a point (a vector) or several points (as columns) are inside the polytope</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">P.volume()</span></code>: the volume (the area in 2D)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">P.chebyshev_ball()</span></code>: the largest ball inside the polytope, as an <a class="reference internal" href="pycapacity.polytope.html#pycapacity.objects.Ellipsoid" title="pycapacity.objects.Ellipsoid"><code class="xref py py-class docutils literal notranslate"><span class="pre">pycapacity.objects.Ellipsoid</span></code></a></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">P.reduce()</span></code>: removes redundant inequalities and non-extreme points, for example after an intersection</p></li>
+</ul>
+</section>
+<section id="example-two-arms-holding-an-object">
+<h2>Example: two arms holding an object<a class="headerlink" href="#example-two-arms-holding-an-object" title="Link to this heading"></a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pycapacity.robot</span><span class="w"> </span><span class="kn">import</span> <span class="n">force_polytope</span>
+
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">J1</span><span class="p">,</span> <span class="n">J2</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">standard_normal</span><span class="p">((</span><span class="mi">3</span><span class="p">,</span> <span class="mi">7</span><span class="p">)),</span> <span class="n">rng</span><span class="o">.</span><span class="n">standard_normal</span><span class="p">((</span><span class="mi">3</span><span class="p">,</span> <span class="mi">7</span><span class="p">))</span>   <span class="c1"># two 7-joint arms</span>
+<span class="n">t_max</span> <span class="o">=</span> <span class="mi">30</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="mi">7</span><span class="p">)</span>
+<span class="n">P1</span> <span class="o">=</span> <span class="n">force_polytope</span><span class="p">(</span><span class="n">J1</span><span class="p">,</span> <span class="n">t_max</span><span class="p">,</span> <span class="o">-</span><span class="n">t_max</span><span class="p">)</span>
+<span class="n">P2</span> <span class="o">=</span> <span class="n">force_polytope</span><span class="p">(</span><span class="n">J2</span><span class="p">,</span> <span class="n">t_max</span><span class="p">,</span> <span class="o">-</span><span class="n">t_max</span><span class="p">)</span>
+
+<span class="n">both</span> <span class="o">=</span> <span class="n">P1</span> <span class="o">+</span> <span class="n">P2</span>        <span class="c1"># forces the two arms can apply together</span>
+<span class="n">common</span> <span class="o">=</span> <span class="n">P1</span> <span class="o">&amp;</span> <span class="n">P2</span>      <span class="c1"># forces each of them can apply alone</span>
+
+<span class="c1"># can they carry a 3 kg object, also with a 20 N push in x? (forces as columns)</span>
+<span class="n">f_task</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">3</span> <span class="o">*</span> <span class="mf">9.81</span><span class="p">],</span> <span class="p">[</span><span class="mi">20</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">3</span> <span class="o">*</span> <span class="mf">9.81</span><span class="p">]])</span><span class="o">.</span><span class="n">T</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">both</span><span class="o">.</span><span class="n">contains</span><span class="p">(</span><span class="n">f_task</span><span class="p">),</span> <span class="n">P1</span><span class="o">.</span><span class="n">contains</span><span class="p">(</span><span class="n">f_task</span><span class="p">))</span>
+
+<span class="c1"># capacity left once the object is held</span>
+<span class="n">remaining</span> <span class="o">=</span> <span class="n">both</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">3</span> <span class="o">*</span> <span class="mf">9.81</span><span class="p">])</span>
+
+<span class="c1"># the force polytope of arm 1 in a tool frame rotated by 30 degrees around z</span>
+<span class="n">a</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">deg2rad</span><span class="p">(</span><span class="mi">30</span><span class="p">)</span>
+<span class="n">R</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">a</span><span class="p">),</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">a</span><span class="p">),</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">a</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">a</span><span class="p">),</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]])</span>
+<span class="n">P1_tool</span> <span class="o">=</span> <span class="n">R</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">P1</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">P1</span><span class="o">.</span><span class="n">volume</span><span class="p">(),</span> <span class="n">both</span><span class="o">.</span><span class="n">volume</span><span class="p">(),</span> <span class="n">common</span><span class="o">.</span><span class="n">volume</span><span class="p">())</span>
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="_images/polyman_ops.png"><img alt="Force polytopes of two arms, their Minkowski sum and their intersection" src="_images/polyman_ops.png" width="450" />
+</a>
+<p>The complete script, with plotting, is <code class="docutils literal notranslate"><span class="pre">examples/scripts/polytope_operations.py</span></code> (<a class="reference external" href="https://github.com/auctus-team/pycapacity/blob/master/examples/scripts/polytope_operations.py">see on Github</a>).</p>
+</section>
+<section id="more-examples">
+<h2>More examples<a class="headerlink" href="#more-examples" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="examples/hspace_from_vert.html"><span class="doc">Find a half-plane representation of a point cloud</span></a> and <a class="reference internal" href="examples/vert_from_hspace.html"><span class="doc">Find a vertex representation of a set of half-planes</span></a></p></li>
+<li><p><a class="reference internal" href="examples/manipulating_polytopes.html"><span class="doc">Polytope manipulation example: Minkowski sum and intersection</span></a></p></li>
+<li><p><a class="reference internal" href="examples/manipulating_polytopes_approx.html"><span class="doc">Polytope manipulation example: Inner sphere approximation</span></a></p></li>
+</ul>
+<p>API: <a class="reference internal" href="pycapacity.polytope.html#module-pycapacity.objects" title="pycapacity.objects"><code class="xref py py-mod docutils literal notranslate"><span class="pre">pycapacity.objects</span></code></a>.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="install.html" class="btn btn-neutral float-left" title="Installation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="algorithms.html" class="btn btn-neutral float-right" title="Polytope evaluation algorithms" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023, Antun Skuric.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+       <!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-M9K0ZYS45T"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-M9K0ZYS45T');
+</script>
+
+
+</body>
+</html>
