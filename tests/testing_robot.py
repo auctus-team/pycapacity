@@ -144,3 +144,18 @@ def test_approximation_reachable_space_random():
     
     robot.reachable_space_approximation(M,J,q0,horizon=t_h,t_max=t_max,t_min=t_min,dq_max=dq_max,dq_min=dq_min,q_min=q_min,q_max=q_max)
     assert True
+
+# the half-space representation must describe the same polytope as the vertices when x0 is given
+def test_reachable_space_x0_hspace_consistent():
+    rng = np.random.default_rng(0)
+    n = 7
+    A = rng.standard_normal((n, n))
+    M = A @ A.T + n * np.eye(n)
+    J = rng.standard_normal((3, n))
+    x0 = np.array([0.5, -0.2, 0.8])
+    t_max = 50 * np.ones(n)
+    P = robot.reachable_space_approximation(M, J, np.zeros(n), horizon=0.2, t_max=t_max, t_min=-t_max, x0=x0)
+    assert np.all(P.H @ P.vertices <= P.d.reshape(-1, 1) + 1e-6)
+    assert P.contains(x0)
+    P0 = robot.reachable_space_approximation(M, J, np.zeros(n), horizon=0.2, t_max=t_max, t_min=-t_max)
+    assert np.allclose(P.d.ravel() - P0.d.ravel(), (P0.H @ x0).ravel())

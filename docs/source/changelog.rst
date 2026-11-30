@@ -19,6 +19,10 @@ V3.0  (11-2026)
 * ICHM (Python): fixed the facet keys (facets whose normals are permutations of each other were skipped, which could miss part of the polytope) and the 1D half-plane representation (``d`` was ``[max, -max]``)
 * Optional compiled backend ``pycapacity-cpp`` (folder ``cpp/``): HPSM, VEPOLI\ :sup:`2`, ICHM and the H->V conversion in C++, used automatically when installed (``algorithms.set_backend``), plus a general polytope projection ``pycapacity_cpp.project_polytope`` - `see the C++ acceleration page <backend.html>`_
 * New examples: ``examples/scripts/polytope_operations.py``, ``backend_comparison.py``, ``general_projection.py``
+* **Polytopes as constraints in control**: new examples in ``examples/control`` using the half-space representation in QPs and LPs: two robots sharing a workspace (reachable space), human-robot load sharing, two robots carrying a box, time-optimal motion along a path, each with a minimal version - `see docs <examples/control.html>`_
+* ``reachable_space_approximation``: fixed the half-space representation for a nonzero initial position ``x0`` (``d`` did not include the shift by ``x0``)
+* ``visual.plot_polytope``: faster 3D drawing (all the faces in one collection)
+* Docs: the tutorials are split into pages for robots, human models, polytopes and control
 * Pinocchio examples and tutorials load the robots with ``robot_descriptions``
 * **cvxopt is now optional**: the LPs of the Python implementation (ICHM, Chebyshev ball, ``human.torque_to_muscle_force``) use HiGHS (``highspy``, new dependency, wheels for all platforms) and GLPK through ``cvxopt`` for small problems when it is installed (``pip install pycapacity[cvxopt]``); ``algorithms.set_lp_solver("glpk" | "highs" | "auto")``. ``torque_to_muscle_force(..., options="qp")`` still needs cvxopt.
 * **Upgrading from v2**: the functions keep their names, arguments and return types. Half-space representations computed from vertices can have fewer rows (one per facet instead of one per triangle), and the Minkowski sum returns only the vertices of the sum. The polytopes are the same, except where v2 was wrong (see the fixes above).
@@ -96,7 +100,7 @@ v2.1 (09-2023)
       * jupyter notebooks - `see notebooks <https://github.com/auctus-team/pycapacity/tree/master/examples/scripts>`_
       * benchmarking scripts - `see scripts <https://github.com/auctus-team/pycapacity/tree/master/examples/scripts/benchmarking/>`_
 
-  * More example in the docs - `see docs <examples/index.html>`_
+  * More example in the docs - `see docs <examples/robots.html>`_
 
 * Journal of OpenSource software submission:
 

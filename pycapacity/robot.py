@@ -463,6 +463,9 @@ def reachable_space_approximation( M, J, q0, horizon, t_max,t_min, t_bias= None,
         x0 = x0.reshape(-1,1)
     else:
         x0 = np.zeros((J.shape[0],1))
+    # the ICHM works on dx = x - x0: shift both representations to x
+    # (H dx <= d  <=>  H x <= d + H x0)
+    d = np.asarray(d, dtype=float).reshape(-1, 1) + H @ x0
     poly = Polytope(vertices=vertex + x0, H=H, d=d, face_indices=faces_index)
     if options and 'calculate_faces' in options.keys() and options['calculate_faces']:
         poly.face_indices = faces_index

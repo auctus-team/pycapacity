@@ -81,10 +81,13 @@ See the :doc:`changelog` for the details and for upgrading from v2.
    C++ acceleration <backend>
 
 .. toctree::
-   :maxdepth: 2
+   :maxdepth: 1
    :caption: Tutorials
 
-   Tutorials and examples <examples/index>
+   Robots <examples/robots>
+   Human musculoskeletal models <examples/human>
+   Polytopes <examples/polytopes>
+   Polytopes as constraints in control <examples/control>
 
 .. toctree::
    :maxdepth: 1

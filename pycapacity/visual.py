@@ -184,28 +184,24 @@ def plot_polytope_faces(faces=None, polytope=None, plot=None, face_color=None, e
         if center is None:
             center = (0,0,0)
         
-        for polygone in faces:        
-            try: # a small management of python3
-                poly = Poly3DCollection([list(zip(polygone[0,:]+center[0],polygone[1,:]+center[1],polygone[2,:]+center[2]))])
-            except ValueError: # vs python2
-                poly = Poly3DCollection(list([zip(polygone[0,:]+center[0],polygone[1,:]+center[1],polygone[2,:]+center[2])]))
-            
-            if not wireframe:
-                if alpha != None:
-                    poly.set_alpha(alpha)
-                if face_color != None:
-                    poly.set_facecolors(face_color)
-                if edge_color != None:
-                    poly.set_edgecolor(edge_color)
+        # all the faces in one collection: much faster to draw than one collection per face
+        poly = Poly3DCollection([list(zip(polygone[0,:]+center[0],polygone[1,:]+center[1],polygone[2,:]+center[2]))
+                                 for polygone in faces])
+        if not wireframe:
+            if alpha != None:
+                poly.set_alpha(alpha)
+            if face_color != None:
+                poly.set_facecolors(face_color)
+            if edge_color != None:
+                poly.set_edgecolor(edge_color)
+        else:
+            poly.set_facecolors((0,0,0,0))
+            if edge_color != None:
+                poly.set_edgecolor(edge_color) # cannot set alpha for the moment
             else:
-                poly.set_facecolors((0,0,0,0))
-                if edge_color != None:
-                    poly.set_edgecolor(edge_color) # cannot set alpha for the moment
-                else:
-                    poly.set_edgecolor((0,0,0,alpha))
-                
-            ax.add_collection3d(poly)
-        
+                poly.set_edgecolor((0,0,0,alpha))
+        ax.add_collection3d(poly)
+
         try: # a small management of python3
             poly._facecolors2d = poly._facecolor3d
             poly._edgecolors2d = poly._edgecolor3d

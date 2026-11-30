@@ -63,4 +63,4 @@ conda activate pycapacity
 - `biorbd` (conda only): `conda install -c conda-forge biorbd`
 - `opensim` (conda only): `conda install -c opensim-org opensim`
 
-See the [tutorials](examples/index) for complete examples.
+See the tutorials for [robots](examples/robots), [human models](examples/human) and [polytopes](examples/polytopes) for complete examples.
