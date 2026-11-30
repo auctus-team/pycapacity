@@ -1,0 +1,45 @@
+# conda-build recipe for pycapacity-cpp (draft, not yet built with conda-build)
+#   conda build -c conda-forge cpp/conda-recipe
+{% set version = "0.1.0" %}
+
+package:
+  name: pycapacity-cpp
+  version: {{ version }}
+
+source:
+  path: ..
+
+build:
+  number: 0
+  script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  build:
+    - {{ compiler('cxx') }}
+    - {{ compiler('c') }}
+    - cmake >=3.18
+    - ninja
+  host:
+    - python
+    - pip
+    - scikit-build-core >=0.8
+    - pybind11
+    - eigen >=3.3,<4
+    - qhull
+    - highs
+  run:
+    - python
+    - numpy
+    - qhull
+    - highs
+
+test:
+  imports:
+    - pycapacity_cpp
+  commands:
+    - python -c "import numpy as np, pycapacity_cpp as c; H, d = c.hyper_plane_shift_method(np.random.randn(3, 6), -np.ones(6), np.ones(6)); assert H.shape == (30, 3)"
+
+about:
+  home: https://github.com/auctus-team/pycapacity
+  license: MIT
+  summary: Compiled (C++) polytope algorithms for pycapacity (HPSM, VEPOLI2, ICHM)
