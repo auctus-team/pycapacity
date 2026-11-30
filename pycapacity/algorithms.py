@@ -21,12 +21,56 @@ Additionally this module implements different helping functions to half-plane an
 * `hspace_to_vertex <#pycapacity\.algorithms\.hspace_to_vertex>`_: Function transforming H-representation to V-representation
 * `vertex_to_hspace <#pycapacity\.algorithms\.vertex_to_hspace>`_: Function transforming V-representation to H-representation
 * `vertex_to_faces <#pycapacity\.algorithms\.vertex_to_faces>`_: Helping function transforming vertices of the polytope to a triangulated faces
+* `convex_hull_representations <#pycapacity\.algorithms\.convex_hull_representations>`_: Vertices, half-spaces and faces of the convex hull of a point cloud (one Qhull call)
+* `minkowski_sum_vertices <#pycapacity\.algorithms\.minkowski_sum_vertices>`_: Vertices of the Minkowski sum of two polytopes
 
 """
 
+import os
 import numpy as np
 import itertools
 from scipy.spatial import ConvexHull, HalfspaceIntersection
+
+# Optional compiled backend (package ``pycapacity-cpp``). When it is installed,
+# hyper_plane_shift_method, vertex_enumeration_vepoli2 and
+# iterative_convex_hull_method run in C++ (same inputs, same outputs).
+# Select the backend with set_backend() or the PYCAPACITY_BACKEND environment
+# variable: "auto" (default, C++ if installed), "cpp" or "python".
+try:
+    import pycapacity_cpp as _cpp
+except ImportError:  # pragma: no cover
+    _cpp = None
+_backend = os.environ.get("PYCAPACITY_BACKEND", "auto").lower()
+
+
+def set_backend(name):
+    """
+    Select the implementation of the polytope algorithms.
+
+    Args:
+        name: ``"auto"`` (C++ if ``pycapacity-cpp`` is installed, otherwise
+            Python), ``"cpp"`` or ``"python"``
+
+    :raises ValueError: if the name is unknown
+    :raises ImportError: if ``"cpp"`` is requested but ``pycapacity-cpp`` is
+        not installed
+    """
+    global _backend
+    name = str(name).lower()
+    if name not in ("auto", "cpp", "python"):
+        raise ValueError("backend must be 'auto', 'cpp' or 'python'")
+    if name == "cpp" and _cpp is None:
+        raise ImportError("the C++ backend needs the pycapacity-cpp package")
+    _backend = name
+
+
+def get_backend():
+    """Name of the implementation currently in use: ``"cpp"`` or ``"python"``."""
+    return "cpp" if _cpp_active() else "python"
+
+
+def _cpp_active():
+    return _cpp is not None and _backend in ("auto", "cpp")
 from cvxopt import matrix
 import cvxopt.glpk
 
@@ -43,7 +87,7 @@ def iterative_convex_hull_method(A, B, y_min, y_max, tol, P = None, bias = None,
 
     (optionally - additional bias :math:`b`)
 
-    .. math:: P_x = \{x~ |~Ax = By + b, \quad y_{min} \leq y \leq y_{max}\}
+    .. math:: P_x = \{x~ |~Ax = By - b, \quad y_{min} \leq y \leq y_{max}\}
 
     (optionally - additional inequality constaints)
 
@@ -68,7 +112,7 @@ def iterative_convex_hull_method(A, B, y_min, y_max, tol, P = None, bias = None,
         y_max: maximal values
         tol: tolerance for the polytope calculation
         P: an additional projection matrix 
-        bias: bias in the intermediate space 
+        bias: bias in the intermediate space: :math:`Ax = By - b` (e.g. the gravity torque for :math:`J^Tf = NF - \tau_g`)
         G_in: matrix - inegality constraint G_in y < h_in
         h_in: vector - inegality constraint G_in y < h_in
         G_eq: matrix - equality constraint G_eq y = h_eq
@@ -89,7 +133,7 @@ def iterative_convex_hull_method(A, B, y_min, y_max, tol, P = None, bias = None,
         y_vert(list):
             list of y values producing x_vert
         z_vert(list):
-            list of z values producing x_vert
+            list of the values :math:`By + b` for the vertices (``y_vert``)
         
             
     :raises ValueError: if the dimensions of the input matrices are not valid
@@ -99,6 +143,15 @@ def iterative_convex_hull_method(A, B, y_min, y_max, tol, P = None, bias = None,
     :raises ValueError: if the the projection matrix dimensions are not valid
     
     """
+    if _cpp_active():
+        out = _cpp.iterative_convex_hull_method(
+            A, B, y_min, y_max, tol, P=P, bias=bias, G_in=G_in, h_in=h_in,
+            G_eq=G_eq, h_eq=h_eq, max_iter=max_iter, verbose=verbose)
+        if out[0].shape[0] == 1:  # 1D output: same shapes as below
+            return (out[0], out[1].reshape(-1, 1), out[2].reshape(-1, 1),
+                    [], out[4], out[5])
+        return out
+
     # svd of jacobian
     n, m = A.shape
     nB,L = B.shape
@@ -220,7 +273,7 @@ def iterative_convex_hull_method(A, B, y_min, y_max, tol, P = None, bias = None,
 
     # if one directin only
     if m == 1:
-        return x_p, np.array([[1],[-1]]), np.array([[np.max(x_p)],[-np.max(x_p)]]), [], y_vert, z_vert
+        return x_p, np.array([[1],[-1]]), np.array([[np.max(x_p)],[-np.min(x_p)]]), [], y_vert, z_vert
 
 
     try:
@@ -237,6 +290,10 @@ def iterative_convex_hull_method(A, B, y_min, y_max, tol, P = None, bias = None,
 
     # dictionary of face normals
     face_final = {}
+    # set when the incremental hull had to be rebuilt with the joggle (QJ)
+    # option: the equations of an incrementally updated joggled hull can be
+    # inconsistent, so the final hull is then recomputed from the points
+    qj_used = False
     # set the initial max delta to some random value higher than the tolerance
     max_delta = tol*100 
     # iterate until the maxima
@@ -253,7 +310,9 @@ def iterative_convex_hull_method(A, B, y_min, y_max, tol, P = None, bias = None,
             # create a string index of the face 
             # this value is used as a hash map index
             # to store dyamically the faces that have been found as final
-            face_key = str(np.sort(equation))
+            # (the coefficients in their order: sorting them would make
+            # facets with permuted normals collide)
+            face_key = tuple(np.round(equation, 10))
             # check if this face (face index) has been found as final
             if face_key in face_final.keys():
                 continue
@@ -302,6 +361,7 @@ def iterative_convex_hull_method(A, B, y_min, y_max, tol, P = None, bias = None,
             except:
                 if(verbose): print("ICHM: Convex hull issue - continuing with a QJ option!")
                 hull = ConvexHull(x_p.T, incremental=True, qhull_options="QJ")
+                qj_used = True
             
         elif max_delta > tol: 
             if(verbose): print("ICHM: Search stopped prematurely - search stuck at precision: {}!".format(max_delta))
@@ -310,6 +370,12 @@ def iterative_convex_hull_method(A, B, y_min, y_max, tol, P = None, bias = None,
 
     if linprog_count >= max_iter:
         if(verbose): print("ICHM: Max iteration number reached: {}".format(max_iter))
+
+    if qj_used:
+        try:
+            hull = ConvexHull(hull.points)
+        except Exception:
+            if(verbose): print("ICHM: final hull recomputation failed - returning the joggled hull")
 
     return hull.points.T, hull.equations[:,:-1], -hull.equations[:,-1], hull.simplices, y_vert, z_vert
 
@@ -344,6 +410,34 @@ def hyper_plane_shift_method(A, x_min, x_max, tol = 1e-15):
     :raises ValueError: if the limits are not of the same size
 
     """
+    if len(x_min) != len(x_max):
+        raise ValueError("x_min and x_max must be of the same size {} != {}".format(len(x_min),len(x_max)))
+    A = np.atleast_2d(np.asarray(A, dtype=float))
+    # rank deficient A (e.g. the velocity polytope of a planar robot seen in
+    # 3D): the polytope is flat, so the method is applied in the column space
+    # of A and the equalities of the orthogonal complement are added
+    U_a, s_a, _ = np.linalg.svd(A, full_matrices=True)
+    r_a = int(np.sum(s_a > 1e-10 * s_a[0])) if s_a.size and s_a[0] > 0 else 0
+    if r_a < A.shape[0] or A.shape[0] == 1:
+        lo = np.minimum(np.reshape(x_min, -1), np.reshape(x_max, -1))
+        hi = np.maximum(np.reshape(x_min, -1), np.reshape(x_max, -1))
+        Ur, W = U_a[:, :r_a], U_a[:, r_a:]
+        if r_a == 0:
+            Hr, dr = np.zeros((0, 0)), np.zeros((0, 1))
+        elif r_a == 1:
+            a = (Ur.T @ A).reshape(-1)
+            Hr = np.array([[1.0], [-1.0]])
+            dr = np.array([[np.sum(np.maximum(a * lo, a * hi))], [-np.sum(np.minimum(a * lo, a * hi))]])
+        else:
+            Hr, dr = hyper_plane_shift_method(Ur.T @ A, x_min, x_max, tol)
+        H = np.vstack((Hr @ Ur.T, W.T, -W.T)) if r_a else np.vstack((W.T, -W.T))
+        d = np.vstack((np.reshape(dr, (-1, 1)), np.zeros((2 * W.shape[1], 1))))
+        return H, d
+
+    if _cpp_active():
+        H, d = _cpp.hyper_plane_shift_method(np.asarray(A, dtype=float), x_min, x_max)
+        return H, d.reshape(-1, 1)
+
 
     H = []
     d = []
@@ -391,7 +485,7 @@ def hyper_plane_shift_method(A, x_min, x_max, tol = 1e-15):
                 H = stack(H, -c)
                 d = stack(d, [d_positive, d_negative])
 
-    return H, d
+    return H, np.reshape(d, (-1, 1))
 
 # maximal end effector force
 def vertex_enumeration_vepoli2(A, b_max, b_min, b_bias = None):
@@ -424,6 +518,9 @@ def vertex_enumeration_vepoli2(A, b_max, b_min, b_bias = None):
     :raises ValueError: if the b_bias is not of the same size as the A matrix
 
     """ 
+    if _cpp_active():
+        return _cpp.vertex_enumeration_vepoli2(A, b_max, b_min, b_bias)
+
     # Size calculation
     n, m = A.shape
     if m > n:
@@ -539,66 +636,281 @@ def chebyshev_ball(A,b):
     https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.HalfspaceIntersection.html#r9b902253b317-1
 
     Args:
-        A(list):  
+        A(list):
             matrix of half-space representation `Ax<b`
-        b(list): 
+        b(list):
             vector of half-space representation `Ax<b`
     Returns:
         center(array): returns a chebyshev center of the polytope
         radius(float): returns a chebyshev radius of the polytope
-    """
-    # calculate the vertices
-    Ab_mat = np.hstack((np.array(A),-np.array(b)))
 
+    Raises:
+        ValueError: if the polytope is empty
+    """
+    A = np.atleast_2d(np.array(A, dtype=float))
+    b = np.array(b, dtype=float).reshape(-1, 1)
     # calculating chebyshev center
-    norm_vector = np.reshape(np.linalg.norm(Ab_mat[:, :-1], axis=1), (A.shape[0], 1))
-    c = np.zeros((Ab_mat.shape[1],))
+    norm_vector = np.reshape(np.linalg.norm(A, axis=1), (A.shape[0], 1))
+    c = np.zeros((A.shape[1] + 1,))
     c[-1] = -1
-    G = matrix(np.hstack((Ab_mat[:, :-1], norm_vector)))
-    h = matrix(- Ab_mat[:, -1:])
+    G = matrix(np.hstack((A, norm_vector)))
+    h = matrix(b)
     solvers_opt={'tm_lim': 100000, 'msg_lev': 'GLP_MSG_OFF', 'it_lim':10000}
     res = cvxopt.glpk.lp(c=c,  G=G, h=h, options=solvers_opt)
+    if res[1] is None:
+        raise ValueError("chebyshev_ball: the polytope is empty or unbounded (LP status: {})".format(res[0]))
     return np.array(res[1][:-1]).reshape((-1,)), np.array(res[1][-1]).reshape((-1,))
+
+
+# ---------------------------------------------------------------------------
+# conversions between the representations
+# ---------------------------------------------------------------------------
+# relative tolerance used to decide that a set of points (or of half-spaces)
+# is flat, and to merge identical facets
+_FLAT_TOL = 1e-9
+
+
+def _unique_rows(H, d, tol=1e-6, points=None):
+    """Merge the (nearly) identical rows of ``H x <= d``: the rows are
+    normalised to unit norm and rows closer than ``tol`` (offsets relative to
+    the largest one) are merged, keeping the first one. With ``points`` the
+    offset of every kept row is the exact support value of the points (so
+    the points stay inside). Keeps the order of the first occurrences."""
+    if not len(H):
+        return H, np.reshape(d, (-1, 1))
+    from scipy.spatial import cKDTree
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    nrm = np.linalg.norm(H, axis=1)
+    nrm[nrm == 0] = 1.0
+    Hn, dn = H / nrm[:, None], np.reshape(d, -1) / nrm
+    scale = max(1.0, float(np.max(np.abs(dn))))
+    pairs = cKDTree(np.hstack((Hn, dn[:, None] / scale))).query_pairs(tol, output_type='ndarray')
+    m = len(Hn)
+    if len(pairs):
+        G = coo_matrix((np.ones(len(pairs)), (pairs[:, 0], pairs[:, 1])), shape=(m, m))
+        _, label = connected_components(G, directed=False)
+        _, idx = np.unique(label, return_index=True)
+        idx = np.sort(idx)
+    else:
+        idx = np.arange(m)
+    Hn, dn = Hn[idx], dn[idx]
+    if points is not None and len(idx) < m:
+        dn = np.concatenate([np.max(Hn[i:i + 2000] @ points, axis=1)
+                             for i in range(0, len(Hn), 2000)])
+    return Hn, dn.reshape(-1, 1)
+
+
+def _affine_hull(X, tol=_FLAT_TOL):
+    """Affine hull of the columns of X: centre ``c``, orthonormal basis ``U``
+    of the directions spanned and basis ``W`` of the orthogonal complement."""
+    c = np.mean(X, axis=1, keepdims=True)
+    # (full_matrices only when there are fewer points than dimensions:
+    # U must be square, and V^T would be N x N)
+    U, s, _ = np.linalg.svd(X - c, full_matrices=X.shape[1] < X.shape[0])
+    r = int(np.sum(s > tol * s[0])) if s.size and s[0] > 0 else 0
+    return c, U[:, :r], U[:, r:]
+
+
+def _hull_in_subspace(Z):
+    """Convex hull of the columns of Z (full dimensional, dim >= 1):
+    vertex indices, ``H z <= d`` (merged facets) and the triangulated faces."""
+    k = Z.shape[0]
+    if k == 1:
+        i_min, i_max = int(np.argmin(Z[0])), int(np.argmax(Z[0]))
+        H = np.array([[1.0], [-1.0]])
+        d = np.array([[Z[0, i_max]], [-Z[0, i_min]]])
+        return np.array([i_min, i_max]), H, d, np.array([[i_min], [i_max]])
+    try:
+        hull = ConvexHull(Z.T)
+    except Exception:  # noqa  (QhullError: precision issues)
+        hull = ConvexHull(Z.T, qhull_options="QJ")
+    # qhull triangulates the facets: the triangles of one facet share the
+    # same hyperplane, so the duplicates are removed
+    H, d = _unique_rows(hull.equations[:, :-1], -hull.equations[:, -1],
+                        points=Z[:, hull.vertices])
+    return hull.vertices, H, d, hull.simplices
+
+
+def _hull_reps(X):
+    """convex hull of the columns of X, any affine dimension: indices of the
+    extreme points, ``H x <= d`` and the triangulated faces (indices into
+    the columns of X)"""
+    n = X.shape[0]
+    c, U, W = _affine_hull(X)
+    r = U.shape[1]
+    if r == 0:  # a single point
+        H = np.vstack((np.eye(n), -np.eye(n)))
+        return np.array([0]), H, np.vstack((c, -c)), np.zeros((0, 1), dtype=int)
+    if r == n:
+        return _hull_in_subspace(X)
+    Z = U.T @ (X - c)
+    idx, Hr, dr, simplices = _hull_in_subspace(Z)
+    # facets in the subspace, plus the equalities W^T x = W^T c
+    H = np.vstack((Hr @ U.T, W.T, -W.T))
+    d = np.vstack((dr + Hr @ U.T @ c, W.T @ c, -W.T @ c))
+    if r == 2:  # a polygon: fan triangulation of its ordered vertices
+        order = idx[order_index(Z[:, idx])]
+        simplices = np.array([[order[0], order[i], order[i + 1]]
+                              for i in range(1, len(order) - 1)], dtype=int)
+    return idx, H, d, simplices
+
+
+def convex_hull_representations(points):
+    """
+    Vertex, half-space and face representation of the convex hull of a point cloud,
+    computed with one convex hull (Qhull).
+
+    * the vertices are the extreme points only (no interior or boundary points),
+    * the half-space representation has one row per facet (the triangles qhull returns for a facet are merged),
+    * flat point clouds (lower dimensional polytopes, e.g. a polygon in 3D) are supported: their half-space representation contains the equality constraints of their affine hull as pairs of opposite inequalities.
+
+    Args:
+        points(array): points as columns (dimension x number of points)
+
+    Returns
+    -------
+        vertices(array): extreme points (dimension x number of vertices)
+        H(array): matrix of the half-space representation `Hx<d`
+        d(array): vector of the half-space representation `Hx<d` (column)
+        face_indices(array): triangulated faces as indices into ``vertices``
+
+    Examples:
+        >>> V, H, d, faces = convex_hull_representations(np.random.rand(3, 100))
+    """
+    X = np.atleast_2d(np.array(points, dtype=float))
+    idx, H, d, simplices = _hull_reps(X)
+    idx = np.asarray(idx)
+    # re-index the faces to the extreme points
+    remap = -np.ones(X.shape[1], dtype=int)
+    remap[idx] = np.arange(len(idx))
+    faces = remap[simplices] if len(simplices) else simplices
+    if len(faces) and np.any(faces < 0):  # (QJ fallback only) keep valid faces
+        faces = faces[np.all(faces >= 0, axis=1)]
+    return X[:, idx], H, d, faces
+
+
+def _implicit_equalities(H, d, tol=1e-7):
+    """Rows of ``H x <= d`` that come in opposite pairs (``h x <= e`` and
+    ``-h x <= -e``), i.e. equality constraints."""
+    nrm = np.linalg.norm(H, axis=1)
+    ok = nrm > 0
+    Hn, dn = H[ok] / nrm[ok, None], d.reshape(-1)[ok] / nrm[ok]
+    scale = max(1.0, float(np.max(np.abs(dn)))) if dn.size else 1.0
+    M = np.hstack((Hn, dn[:, None] / scale))
+    sq = np.sum(M**2, axis=1)
+    eq = np.zeros(len(M), dtype=bool)
+    for i in range(0, len(M), 1000):  # |M_i + M_j|^2 small: opposite rows
+        D = sq[i:i + 1000, None] + sq[None, :] + 2 * M[i:i + 1000] @ M.T
+        eq[i:i + 1000] = np.any(D < tol**2, axis=1)
+    return Hn[eq], dn[eq]
+
 
 def hspace_to_vertex(H,d):
     """
     From half-space representation to the vertex representation
 
+    The polytope can be lower dimensional if its equality constraints are given as pairs of opposite inequalities
+    (as returned by ``vertex_to_hspace`` for a flat point cloud). Redundant inequalities are allowed.
+
     Args:
-        H(list):  
+        H(list):
             matrix of half-space representation `Hx<d`
-        d(list): 
+        d(list):
             vector of half-space representation `Hx<d`
     Returns
     --------
-        vertices(list)  : vertices of the polytope
+        vertices(list)  : vertices of the polytope (each vertex once)
         face_indexes(list) : indexes of vertices forming triangulated faces of the polytope
 
+    Raises:
+        ValueError: if the polytope is empty
     """
-    if len(H):
-        d = d.reshape(-1,1)
-        hd_mat = np.hstack((np.array(H),-np.array(d)))
-        # calculate a feasible point inside the polytope
-        feasible_point = chebyshev_center(H,d)
-        # calculate the convex hull
+    if not len(H):
+        return None, None
+    H = np.atleast_2d(np.array(H, dtype=float))
+    d = np.array(d, dtype=float).reshape(-1, 1)
+    n = H.shape[1]
+    if n == 1:
+        h, e = H[:, 0], d[:, 0]
+        if np.any((h == 0) & (e < 0)):
+            raise ValueError("hspace_to_vertex: the polytope is empty")
+        hi = np.min(e[h > 0] / h[h > 0]) if np.any(h > 0) else np.inf
+        lo = np.max(e[h < 0] / h[h < 0]) if np.any(h < 0) else -np.inf
+        if not np.isfinite(lo) or not np.isfinite(hi):
+            raise ValueError("hspace_to_vertex: the polytope is unbounded")
+        if lo > hi + _FLAT_TOL * max(1.0, abs(lo), abs(hi)):
+            raise ValueError("hspace_to_vertex: the polytope is empty")
+        return np.array([[lo, hi]]), np.array([[0], [1]])
+
+    # a feasible point strictly inside the polytope
+    feasible_point, radius = chebyshev_ball(H, d)
+    scale = max(1.0, float(np.max(np.abs(feasible_point))))
+    if radius[0] <= _FLAT_TOL * scale:
+        # no interior: look for equality constraints (pairs of opposite rows)
+        # and solve the problem in the affine subspace they define
+        E, e = _implicit_equalities(H, d)
+        if not len(E):
+            raise ValueError("hspace_to_vertex: the polytope is empty or has no interior")
+        x0 = np.linalg.lstsq(E, e, rcond=None)[0].reshape(-1, 1)
+        _, s, Vt = np.linalg.svd(E)
+        rank = int(np.sum(s > _FLAT_TOL * s[0]))
+        U = Vt[rank:].T  # basis of the null space of E
+        if U.shape[1] == 0:
+            return x0, np.zeros((0, 1), dtype=int)
+        Hr, dr = H @ U, d - H @ x0
+        keep = np.linalg.norm(Hr, axis=1) > _FLAT_TOL * np.linalg.norm(H, axis=1)
+        if np.any(dr[~keep] < -1e-7 * scale):
+            raise ValueError("hspace_to_vertex: the polytope is empty")
+        if not np.any(keep):
+            raise ValueError("hspace_to_vertex: the polytope is unbounded")
+        Z, _ = hspace_to_vertex(Hr[keep], dr[keep])
+        X = x0 + U @ Z
+        _, _, _, faces = convex_hull_representations(X)
+        return X, faces
+
+    if n <= 3 and _cpp_active() and hasattr(_cpp._core, "halfspace_intersection"):
+        ok, V, faces = _cpp._core.halfspace_intersection(H, d.reshape(-1), feasible_point)
+        if ok:
+            return V, faces
+
+    hd_mat = np.hstack((H, -d))
+    # calculate the convex hull
+    try:
+        hd = HalfspaceIntersection(hd_mat,feasible_point)
+    except Exception:  # noqa  (QhullError)
         try:
-            hd = HalfspaceIntersection(hd_mat,feasible_point)
-            hull = ConvexHull(hd.intersections)
-        except:
-            print("H2V: Convex hull issue: using QJ option! ")
-            try:
-                hd = HalfspaceIntersection(hd_mat,feasible_point,qhull_options='QJ')
-                hull = ConvexHull(hd.intersections)
-            except:
-                print("H2V: Convex hull issue: using Q0 option! ")
-                hd = HalfspaceIntersection(hd_mat,feasible_point,qhull_options='Q0')
-                hull = ConvexHull(hd.intersections)
-        return hd.intersections.T, hull.simplices
+            hd = HalfspaceIntersection(hd_mat,feasible_point,qhull_options='QJ')
+        except Exception:  # noqa
+            hd = HalfspaceIntersection(hd_mat,feasible_point,qhull_options='Q0')
+    # a vertex where more than n half-spaces meet is found once per dual
+    # facet: keep the extreme points only (one hull, also gives the faces)
+    X = hd.intersections
+    # (the same vertex once per triangle of its dual facet: remove the exact
+    # duplicates first, they make the hull slow and can break it in 6D)
+    s_x = max(1.0, float(np.max(np.abs(X))))
+    _, first = np.unique(np.round(X / (1e-10 * s_x)), axis=0, return_index=True)
+    X = X[np.sort(first)]
+    try:
+        hull = ConvexHull(X)
+    except Exception:  # noqa
+        vertices, _, _, faces = convex_hull_representations(X.T)
+        return vertices, faces
+    idx = hull.vertices
+    if len(idx) == len(X):
+        return X.T, hull.simplices
+    remap = -np.ones(len(X), dtype=int)
+    remap[idx] = np.arange(len(idx))
+    return X[idx].T, remap[hull.simplices]
 
 
 def vertex_to_hspace(vertex):
     """
     Function transforming vertices to half-space representation using a ConvexHull algorithm
+
+    One inequality per facet of the convex hull (the triangles of a facet are merged), the points
+    can be lower dimensional (then the equality constraints of their affine hull are included as
+    pairs of opposite inequalities). See also :func:`convex_hull_representations`.
 
     Args:
         vertex(array):  list of vertices
@@ -608,9 +920,8 @@ def vertex_to_hspace(vertex):
         H(list): matrix of half-space representation `Hx<d`
         d(list): vector of half-space representation `Hx<d`
     """
-    hull = ConvexHull(vertex.T, qhull_options='QJ')
-    return  hull.equations[:,:-1], -hull.equations[:,-1].reshape((-1,1))
-
+    _, H, d, _ = convex_hull_representations(vertex)
+    return H, d
 
 
 def vertex_to_faces(vertex):
@@ -624,12 +935,48 @@ def vertex_to_faces(vertex):
     Returns:
         faces(array) : list of triangle faces with vertex indexes which form them
     """
+    vertex = np.atleast_2d(np.array(vertex, dtype=float))
     if vertex.shape[0] == 1:
         faces = [0, 1]
-    else:        
-        hull = ConvexHull(vertex.T, qhull_options='QJ')
-        faces = hull.simplices
+    else:
+        _, _, _, faces = _hull_reps(vertex)
     return faces
+
+
+def _extreme_point_indices(X):
+    """indices of the columns of X that are vertices of their convex hull"""
+    return np.asarray(_hull_reps(X)[0])
+
+
+def minkowski_sum_vertices(V1, V2, max_points=2000000):
+    """
+    Vertices of the Minkowski sum of two polytopes given by their vertices.
+
+    Each vertex of the sum is the sum of a vertex of each polytope, so the sum is the convex hull of
+    all the pairwise sums. When there are more than ``max_points`` sums they are processed in
+    chunks, keeping only the extreme points of the previous chunks (bounded memory).
+
+    Args:
+        V1(array): vertices of the first polytope (dimension x N1)
+        V2(array): vertices of the second polytope (dimension x N2)
+        max_points(int): maximal number of points passed to one convex hull
+
+    Returns:
+        vertices(array): vertices of the sum (dimension x N)
+    """
+    V1 = np.atleast_2d(np.array(V1, dtype=float))
+    V2 = np.atleast_2d(np.array(V2, dtype=float))
+    if V1.shape[1] < V2.shape[1]:
+        V1, V2 = V2, V1
+    n, N2 = V2.shape
+    step = max(1, int(max_points) // max(1, N2))
+    keep = np.zeros((n, 0))
+    for i in range(0, V1.shape[1], step):
+        S = (V1[:, i:i + step, None] + V2[:, None, :]).reshape(n, -1)
+        P = np.hstack((keep, S))
+        keep = P[:, _extreme_point_indices(P)]
+    return keep
+
 
 def order_index(points):
     """

@@ -623,3 +623,22 @@ def test_vertex_to_hspace_to_hspace_to_vertex_random():
     v, f = algos.hspace_to_vertex(H, d)
     print(v.shape, vert.shape)
     assert np.allclose(np.sort(vert,axis=1), np.sort(v,axis=1))
+
+
+def test_ichm_symmetric_problem_matches_hpsm():
+    # circulant matrix: many facets have permuted normals (they used to share
+    # the same facet key in the python ICHM and be skipped)
+    import pycapacity.algorithms as al
+    B = np.array([[2., 0, 2, -2, -2], [-2, 2, 0, 2, -2], [-2, -2, 2, 0, 2]])
+    lo, hi = -np.ones(5), np.ones(5)
+    H, d = al.hyper_plane_shift_method(B, lo, hi)
+    V, _ = al.hspace_to_vertex(H, d)
+    for backend in ("python", "auto"):
+        al.set_backend(backend)
+        try:
+            x, Hi, di, *_ = al.iterative_convex_hull_method(np.eye(3), B, lo, hi, 1e-6)
+        finally:
+            al.set_backend("auto")
+        # every exact vertex is within the tolerance of the ICHM polytope
+        assert np.all(np.asarray(Hi) @ V - np.reshape(di, (-1, 1)) <= 1e-5)
+        assert np.all(H @ x - d <= 1e-9)
