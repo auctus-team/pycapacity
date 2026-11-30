@@ -15,11 +15,9 @@ import pycapacity.visual       # matplotlib plotting
 
 ## Optional extras
 
-| command | adds | when to use |
-|---|---|---|
-| `pip install pycapacity[fast]` | the compiled backend `pycapacity-cpp` | 6 to 47 times faster polytopes, used automatically (see [Performance and compiled backend](backend)) |
-| `pip install pycapacity[cvxopt]` | `cvxopt` (GLPK) | slightly faster linear programs for small problems, and the `'qp'` option of `human.torque_to_muscle_force` |
-| `pip install pycddlib pypoman` | reference methods | the exact `pycapacity.polyhedral` functions, used for comparisons |
+- `pip install pycapacity[fast]` adds the compiled backend `pycapacity-cpp`: 6 to 47 times faster polytopes, used automatically (see [Performance and compiled backend](backend))
+- `pip install pycapacity[cvxopt]` adds `cvxopt` (GLPK): slightly faster linear programs for small problems, and the `'qp'` option of `human.torque_to_muscle_force`
+- `pip install pycddlib pypoman` adds the reference methods: the exact `pycapacity.polyhedral` functions, used for comparisons
 
 The extras can be combined: `pip install "pycapacity[fast,cvxopt]"`.
 
