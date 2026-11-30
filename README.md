@@ -143,6 +143,31 @@ To find the half-space representation (faces) of the polytope after finding the 
 
 The method is a part of the `pycapacity.algorithms` module `vertex_enumeration_vepoli2`. See the [docs for more info](https://auctus-team.github.io/pycapacity/pycapacity.algorithms.html#pycapacity.algorithms.vertex_enumeration_vepoli2)
 
+## Working with polytopes
+
+All the functions return a `Polytope` object (`pycapacity.objects`), which keeps the vertex and half-space representations and converts between them when needed, with one inequality per facet and only the extreme points as vertices. Polytopes can be combined with the usual operators:
+
+```python
+from pycapacity.robot import force_polytope
+from pycapacity.objects import Polytope
+
+P1 = force_polytope(J1, t_max, t_min)   # two arms holding the same object
+P2 = force_polytope(J2, t_max, t_min)
+
+both   = P1 + P2        # Minkowski sum: forces the two arms can apply together
+common = P1 & P2        # intersection: forces each arm can apply on its own
+P_tool = R.T @ P1       # linear map, e.g. the polytope in a rotated tool frame
+P_left = both - f_hold  # translation: capacity left after holding a weight
+P_half = 0.5 * P1       # scaling
+
+both.contains(f_task)   # are the task forces (columns) feasible?
+both.volume()
+common.reduce()         # minimal representation
+Polytope.from_points(X) # convex hull of a point cloud
+```
+
+Flat (lower dimensional) polytopes, such as the velocity polytope of a planar arm seen in 3D, are handled as well. See the [example script](examples/scripts/polytope_operations.py) and the [docs](https://auctus-team.github.io/pycapacity/examples/manipulating_polytopes.html).
+
 ## Installation
 
 All you need to do to install it is:
@@ -166,6 +191,27 @@ Other way to install the code is by installing it directly from the git repo:
 ```
 pip install git+https://github.com/auctus-team/pycapacity.git
 ```
+
+### Optional compiled backend (C++)
+
+The package `pycapacity-cpp` (in the [`cpp`](cpp) folder) implements the HPSM, VEPOLI2 and ICHM in C++. When it is installed, `pycapacity` uses it automatically, with the same functions, inputs and outputs, and whole `robot.*` / `human.*` calls become 6 to 47 times faster (for example, the force polytope of a 50-muscle arm model in about 1 ms instead of about 40 ms). From the repository folder, with conda:
+
+```bash
+conda env create -f cpp/environment.yml   # pycapacity + compiled backend
+# or, in an existing conda environment
+conda install -c conda-forge cxx-compiler cmake ninja eigen qhull highs pybind11 scikit-build-core
+pip install ./cpp
+```
+
+Switch between the implementations at any time:
+
+```python
+import pycapacity.algorithms as algos
+algos.get_backend()          # 'cpp' or 'python'
+algos.set_backend("python")  # or "cpp", "auto" (default: cpp if installed)
+```
+
+or with the environment variable `PYCAPACITY_BACKEND=python`. It also provides a general polytope projection `pycapacity_cpp.project_polytope`, with the same arguments as `pypoman.project_polytope`. See the [backend docs](https://auctus-team.github.io/pycapacity/backend.html) for details and timings.
 
 ### Package API docs
 
@@ -301,13 +347,13 @@ import pinocchio as pin
 import numpy as np
 import time
 
-from example_robot_data import load
+from robot_descriptions.loaders.pinocchio import load_robot_description
 
 # import pycapacity 
 import pycapacity as pycap
 
-# get panda robot usinf example_robot_data
-robot = load('panda')
+# get panda robot using robot_descriptions
+robot = load_robot_description('panda_description')
 
 # get joint position ranges
 q_max = robot.model.upperPositionLimit.T

@@ -55,6 +55,7 @@ Learn more about the ``pycapacity`` package
     About <README.md>
     🌟 Implemented Algorithms <algorithms.rst>
     🚀 Installation <install.md>
+    ⚡ Compiled backend (C++) <backend.rst>
     📄 API Docs <pycapacity>
     📝 Contributing & Issues <contirbuting.md>
     🎓 Tutorials <examples/index>

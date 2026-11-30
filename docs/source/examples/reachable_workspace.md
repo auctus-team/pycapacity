@@ -1,8 +1,8 @@
 Reachable Space with Pinocchio and CGAL
 =======================================
 
-<img src="https://github.com/stack-of-tasks/pinocchio/raw/master/doc/images/pinocchio-logo-large.png" width="300">
-<img src="https://raw.githubusercontent.com/CGAL/cgal/refs/heads/master/Installation/doc_html/images/cgal_2013_grey.png" width="300">
+<img src="https://raw.githubusercontent.com/stack-of-tasks/pinocchio/devel/doc/images/pinocchio-logo-large.png" width="300">
+<img src="https://raw.githubusercontent.com/CGAL/cgal/main/Installation/doc_html/images/cgal_2013_grey.png" width="300">
 
 This is an example tutorial of how to setup `pinocchio` and `CGAL` library with `pycapacity` to calculate and visualise the robot capacities
 
@@ -17,9 +17,9 @@ Install the `pinocchio` library
 ```
 pip install pin
 ```
-Install an additional library with robot data `example_robot_data` provided by pinocchio community as well [more info](https://github.com/Gepetto/example-robot-data)
+Install an additional library with robot data `robot_descriptions` (it downloads the robot descriptions on first use) [more info](https://github.com/robot-descriptions/robot_descriptions.py)
 ```
-pip install example-robot-data
+pip install robot_descriptions
 ```
 Install the visualisation library `meshcat` that is compatible with pinocchio simple and powerful visualisaiton library [more info](https://pypi.org/project/meshcat/)
 ```
@@ -53,11 +53,11 @@ dependencies:
   - conda-forge::pinocchio
   - conda-forge::gepetto-viewer
   - conda-forge::gepetto-viewer-corba
-  - conda-forge::example-robot-data
   - conda-forge::meshcat-python
   - pip:
     - pycapacity
     - cgal
+    - robot_descriptions
 ```
 And create a new ready to go environment:
 ```
@@ -75,8 +75,8 @@ conda activate rwspace
 Install all the needed packages
 ```bash
 conda install -c conda-forge pinocchio 
-conda install -c conda-forge example-robot-data 
 conda install -c conda-forge gepetto-viewer
+pip install robot_descriptions
 ```
 
 Then install `CGAL` library for the workspace analysis
@@ -98,9 +98,9 @@ This example code calculates the reachable space of the panda robot (in a random
 import pinocchio as pin
 import numpy as np
 import time
-from example_robot_data import load
+from robot_descriptions.loaders.pinocchio import load_robot_description
 
-robot = load('panda')
+robot = load_robot_description('panda_description')
 
 # Display a robot configuration.
 # q0 = pin.neutral(robot.model)
@@ -187,10 +187,10 @@ This example code calculates the reachable space of the panda robot for a sinuso
 import pinocchio as pin
 import numpy as np
 
-from example_robot_data import load
+from robot_descriptions.loaders.pinocchio import load_robot_description
 
-# get panda robot usinf example_robot_data
-robot = load('panda')
+# get panda robot using robot_descriptions
+robot = load_robot_description('panda_description')
 
 # get joint position ranges
 q_max = robot.model.upperPositionLimit.T
@@ -226,12 +226,12 @@ def fk(q):
     pin.framesForwardKinematics(robot.model,data,q)
     return data.oMf[robot.model.getFrameId(robot.model.frames[-1].name)].translation
 
-  opt = {
+opt = {
     'calculate_faces': True,
     'convex_hull': False, # if True, the reachable space will be approximated with a convex hull of the vertices (does not require CGAL)
     'n_samples':2,     # number of samples per dimension of the facet (the higher the better the approximation - n_samples^facet_dim samples)
     'facet_dim':1        # dimension of the joint-space facet to be sampled (0 for vertices, 1 for edges, 2 for faces, up to n_dof -1, where n_dof is the number of degrees of freedom)
-  }
+}
 
 while True:
     # some sinusoidal motion

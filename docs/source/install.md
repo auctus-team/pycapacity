@@ -37,3 +37,12 @@ Furthermore if installing from source you can run all the unit tests in order to
 ```sh
 pytest tests/*
 ```
+
+### Optional: compiled backend (C++)
+
+The optional package `pycapacity-cpp` (folder `cpp/` of the repository) runs the polytope algorithms in C++ (6 to 47 times faster on the robot and human polytopes we timed) with the same API: `pycapacity` uses it automatically once it is installed. With conda, from the repository folder:
+```sh
+conda env create -f cpp/environment.yml
+conda activate pycapacity
+```
+or, with a C++ compiler and CMake available, `pip install ./cpp`. See the [compiled backend page](https://auctus-team.github.io/pycapacity/backend.html) for details and timings.

@@ -8,7 +8,7 @@ See the tutorial page for more information: https://auctus-team.github.io/pycapa
 
 Installing dependencies briefly:
 - pinocchio : pip install pin
-- example_robot_data : pip install example-robot-data
+- robot_descriptions : pip install robot_descriptions (downloads the robot models on first use)
 - meshcat : pip install meshcat
 - pycapacity : pip install pycapacity
 
@@ -17,13 +17,14 @@ import pinocchio as pin
 import numpy as np
 import time
 
-from example_robot_data import load
+from robot_descriptions.loaders.pinocchio import load_robot_description
 
 # import pycapacity 
 import pycapacity as pycap
 
-# get panda robot usinf example_robot_data
-robot = load('panda')
+# get the panda robot from robot_descriptions
+# other robots: 'ur5_description', 'ur10_description', 'iiwa7_description', ...
+robot = load_robot_description('panda_description')
 
 # get joint position ranges
 q_max = robot.model.upperPositionLimit.T
