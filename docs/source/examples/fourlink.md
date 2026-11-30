@@ -3,7 +3,7 @@ Four link planar robot examples
 
 Four link planar robot is one very common simplified robot model for different analysis and algorithm development. 
 It is composed of 4 links and 4 joints. 
-In order to facilitate testing with this simple robot model it is implemented within `pycapacity` package, inside the module `examples` withing the class `FourLinkRobot`, see the module for [more info](../pycapacity.examples.html)
+In order to facilitate testing with this simple robot model it is implemented within `pycapacity` package, inside the module `examples` withing the class `FourLinkRobot`, see the module for [more info](../pycapacity.examples)
 
 <div class="admonition-new-examples admonition">
 <p class="admonition-title">📢 NEW Examples!</p>

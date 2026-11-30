@@ -19,18 +19,17 @@ class Polytope:
     Vertex representation is a list of vertices of the polytope
 
     .. math::
-        \\mathcal{H}\\!-\\!rep = \\{x \\in \\mathbb{R}^n | Hx \\leq d \\}
+        \\mathcal{V}\\!-\\!rep = \\{x_{v1},~ x_{v2},~ \\ldots, ~x_{vn} \\}
 
-        
     Half-plane representation is a list of inequalities defining the polytope
 
     .. math::
-        \\mathcal{V}\\!-\\!rep = \\{x_{v1},~ x_{v2},~ \\ldots, ~x_{vn} \\}
+        \\mathcal{H}\\!-\\!rep = \\{x \\in \\mathbb{R}^n | Hx \\leq d \\}
 
-    Face representation is a list of triangles forming faces of the polytope, each triangle is represented as a list of tree vertices
+    Face representation is a list of triangles forming faces of the polytope, each triangle is represented as a list of three vertices
 
     .. math::
-        \\mathcal{F}\\!-\\!rep = \\{ [x_{v1},~ x_{v2}, ~x_{v2}],  ~ \\ldots , ~[x_{vi},~ x_{vj}, ~x_{vk}], \\ldots \\}
+        \\mathcal{F}\\!-\\!rep = \\{ [x_{v1},~ x_{v2}, ~x_{v3}],  ~ \\ldots , ~[x_{vi},~ x_{vj}, ~x_{vk}], \\ldots \\}
 
 
     :ivar vertices: vertex representation of the polytope

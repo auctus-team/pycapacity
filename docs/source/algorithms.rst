@@ -7,7 +7,7 @@ There are three methods implemented in this paper to resolve all the polytope ca
 * Iterative convex hull method (ICHM)
 * Vertex enumeration (VEPOLI\ :sup:`2`)
 
-All of the methods are implemented in the module `pycapacity.algorithms` and can be used as standalone functions.  See in [docs for more info](pycapacity.algorithms.html). 
+All of the methods are implemented in the module ``pycapacity.algorithms`` and can be used as standalone functions, see :doc:`pycapacity.algorithms`. All of them also have a C++ implementation in the optional compiled backend, see :doc:`backend`.
 
 Hyper-plane shifting method (HPSM)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -22,7 +22,7 @@ This method finds the half-space representation of the polytope of a class:
 
 To find the vertices of the polytope after finding the half-space representation :math:`Hx \leq d` an convex-hull algorithm is used. 
 
-The method is a part of the ``pycapacity.algorithms``` module ``hyper_plane_shift_method``, See in `docs for more info <pycapacity.algorithms.html#pycapacity.algorithms.hyper_plane_shift_method>`_ 
+The method is a part of the ``pycapacity.algorithms`` module ``hyper_plane_shift_method``, See in `docs for more info <pycapacity.algorithms.html#pycapacity.algorithms.hyper_plane_shift_method>`_ 
 
 Iterative convex-hull method (ICHM)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -69,6 +69,10 @@ Performance evaluation of polytope metrics
 The applicable methods to evaluate different polytope based metrics depend on the family of problems they correspond to. 
 Therefore this section brings the information about which algorithm is used for which polytope 
 metric and provides a brief performance evaluation their execution times.
+
+.. note::
+
+   These times were measured with the Python implementation on an older laptop (Intel i7-8650U). For recent timings of both the Python and the C++ implementations, see :doc:`backend`.
 
 .. list-table:: Polytope algorithms used for different robot polytope metrics and their performance evaluation
     :widths: 25 25 50 50

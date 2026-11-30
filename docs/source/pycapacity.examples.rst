@@ -1,5 +1,5 @@
-pycapacity.examples module
-==========================
+pycapacity.examples
+===================
 
 .. automodule:: pycapacity.examples
     :members:

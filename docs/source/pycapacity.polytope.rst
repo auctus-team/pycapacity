@@ -1,5 +1,5 @@
 pycapacity.objects
-=======================
+==================
 
 .. automodule:: pycapacity.objects
     :members:

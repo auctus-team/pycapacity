@@ -1,5 +1,5 @@
-pycapacity.algorithms module
-============================
+pycapacity.algorithms
+=====================
 
 .. automodule:: pycapacity.algorithms
     :members:

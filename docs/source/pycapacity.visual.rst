@@ -1,5 +1,5 @@
-pycapacity.visual module
-========================
+pycapacity.visual
+=================
 
 .. automodule:: pycapacity.visual
     :members:

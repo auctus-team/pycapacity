@@ -1,7 +1,7 @@
-Compiled backend (``pycapacity-cpp``)
-=====================================
+Performance and compiled backend
+================================
 
-The optional package ``pycapacity-cpp`` (in the ``cpp/`` folder of the repository) provides C++ implementations of the polytope algorithms of ``pycapacity``:
+``pycapacity`` is written in Python and needs nothing else. The optional package ``pycapacity-cpp`` (in the ``cpp/`` folder of the repository) provides C++ implementations of the polytope algorithms of ``pycapacity``:
 
 * ``hyper_plane_shift_method`` (HPSM): velocity and acceleration polytopes (robot and human)
 * ``vertex_enumeration_vepoli2``: robot force polytopes
@@ -21,25 +21,23 @@ or set the environment variable ``PYCAPACITY_BACKEND=python`` before importing `
 Installation
 ------------
 
-**conda (recommended)**, from the ``pycapacity`` folder:
-
 .. code-block:: shell
 
-    conda env create -f cpp/environment.yml
-    conda activate pycapacity
+    pip install pycapacity[fast]
 
-This creates an environment with ``pycapacity``, the compiled backend and their dependencies (all from conda-forge, compiler included). In an existing conda environment:
+Pre-built wheels are available for Linux, macOS and Windows; see :doc:`install` for building it from source or with conda.
 
-.. code-block:: shell
+Linear programs of the Python implementation
+--------------------------------------------
 
-    conda install -c conda-forge cxx-compiler cmake ninja eigen qhull highs pybind11 scikit-build-core
-    pip install ./cpp
+Without the compiled backend, the ICHM and the other functions that solve linear programs use HiGHS (``highspy``, installed with ``pycapacity``), or GLPK when ``cvxopt`` is installed (``pip install pycapacity[cvxopt]``) and the problem is small (up to 64 variables), where it is faster. The choice can be forced:
 
-**pip only**: a C++17 compiler and CMake are needed. Eigen and Qhull are downloaded during the build if they are not found; HiGHS is optional.
+.. code-block:: python
 
-.. code-block:: shell
+    import pycapacity.algorithms as algos
+    algos.set_lp_solver("highs")   # or "glpk", "auto" (default)
 
-    pip install ./cpp
+or with the environment variable ``PYCAPACITY_LP_SOLVER``.
 
 Timings
 -------
