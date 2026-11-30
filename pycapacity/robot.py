@@ -677,7 +677,6 @@ def reachable_space_ray_steering(forward_func, jacobian_func, q0, time_horizon, 
     n_exp_steps = options.get('n_exploration_steps', 0)
     
     micro_dt = time_horizon / n_steps
-    print(micro_dt)
     # Flatten inputs
     q0 = np.asarray(q0).flatten()
     q_max = np.asarray(q_max).flatten()

@@ -24,9 +24,9 @@ copyright = u'2023, Antun Skuric'
 author = u'Antun Skuric'
 
 # The short X.Y version
-version = u'2.1'
+version = u'3.0'
 # The full version, including alpha/beta/rc tags
-release = u'v2.1'
+release = u'v3.0'
 
 
 # -- General configuration ---------------------------------------------------
